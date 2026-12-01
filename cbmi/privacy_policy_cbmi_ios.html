@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Child BMI Calculator — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #faf8ff;
+      --surface: #ffffff;
+      --surface-low: #f2f3ff;
+      --ink: #131b2e;
+      --ink-muted: #4b5563;
+      --outline: #dbe3f0;
+      --primary: #006194;
+      --emerald: #006c49;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding: 32px 16px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: 20px;
+      padding: 36px 40px;
+      box-shadow: 0 10px 30px rgba(19, 27, 46, 0.06);
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .updated {
+      color: var(--ink-muted);
+      font-style: italic;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--surface-low);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: var(--primary);
+    }
+
+    .callout {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-left: 4px solid var(--emerald);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 20px 0 26px;
+      color: #064e3b;
+    }
+
+    .callout strong {
+      color: var(--emerald);
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--outline);
+      margin: 28px 0;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    ul {
+      margin: 0 0 16px 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 6px;
+      border: 1px solid var(--outline);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+      text-align: left;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--outline);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-low);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 24px 20px;
+        border-radius: 16px;
+      }
+
+      th,
+      td {
+        padding: 10px 10px;
+        font-size: 0.87rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Child BMI Calculator — Privacy Policy</h1>
+    <p class="updated">Last updated: December 1, 2026</p>
+
+    <p>
+      This Privacy Policy describes how <strong>Child BMI Calculator</strong> ("we", "our", or "the Application")
+      handles information on mobile devices running iOS and Android. The Application is listed on the Apple App Store at
+      <a href="https://apps.apple.com/us/app/child-bmi-calculator-body-mass-indicator-for-children/id859220161" target="_blank" rel="noopener noreferrer">
+        https://apps.apple.com/us/app/child-bmi-calculator-body-mass-indicator-for-children/id859220161
+      </a>.
+    </p>
+
+    <div class="callout">
+      <strong>🔒 Key Privacy Commitment:</strong> Your family's health and personal data stays 100% private and on your device.
+      Child BMI Calculator does NOT collect, upload, store, or share child profiles, dates of birth, height, weight, or calculated BMI values on any cloud server or remote database.
+    </div>
+
+    <hr />
+
+    <section>
+      <h2>1. Local Data Storage &amp; Privacy</h2>
+      <p>
+        All anthropometric and child growth information entered in the Application is stored <strong>locally on your device</strong>
+        using secure local operating system storage (such as <code>NSUserDefaults</code> on iOS and <code>SharedPreferences</code> on Android):
+      </p>
+      <ul>
+        <li><strong>Child Profiles:</strong> Child name or alias, biological sex, and date of birth.</li>
+        <li><strong>Measurement History:</strong> Dates of measurement, height, weight, calculated Body Mass Index (BMI), Z-scores, percentiles based on CDC 2000 LMS / CDC 2022 Extended BMI-for-Age standards, and weight category classifications.</li>
+        <li><strong>Application Preferences:</strong> Selected language (English, Spanish, German, French, Italian) and preferred unit system (Metric or Imperial).</li>
+      </ul>
+      <p>
+        None of this personal data is transmitted over the internet to our servers. We do not require user account registration, passwords, or logins.
+      </p>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>2. Information Collected by Third-Party Services</h2>
+      <p>
+        To support ongoing development and maintain the free availability of the Application, we integrate third-party advertising frameworks
+        provided by <strong>Google Mobile Ads (Google AdMob)</strong> and the <strong>Google User Messaging Platform (UMP) SDK</strong>.
+        These services may automatically process certain technical data from your device:
+      </p>
+      <ul>
+        <li><strong>Device &amp; Advertising Identifiers:</strong> Apple Identifier for Advertisers (IDFA), Identifier for Vendors (IDFV), or Android Advertising ID (AAID).</li>
+        <li><strong>Coarse Location Data:</strong> Approximate location inferred from IP address for ad localization and language delivery.</li>
+        <li><strong>App Usage &amp; Diagnostics:</strong> Advertising impression events, ad interaction taps, app performance, and crash diagnostic data.</li>
+      </ul>
+      <p>This technical data is processed directly by Google in accordance with Google's Privacy Policy. For further information, please visit:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use their services</a></li>
+      </ul>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>3. Apple App Tracking Transparency (ATT) &amp; Privacy Choices</h2>
+      <p>
+        In compliance with Apple's iOS privacy guidelines, the Application requests user permission via Apple's
+        <strong>AppTrackingTransparency (ATT)</strong> framework before serving personalized advertisements:
+      </p>
+      <ul>
+        <li>If you grant tracking permission, Google AdMob may serve advertisements tailored to your interests using device identifiers.</li>
+        <li>If you deny tracking permission, AdMob will only serve non-personalized advertisements based on context (such as app context).</li>
+        <li>You can change your tracking permission at any time on iOS via <strong>Settings &gt; Privacy &amp; Security &gt; Tracking &gt; Child BMI Calculator</strong>.</li>
+      </ul>
+      <p>
+        In regions subject to the General Data Protection Regulation (GDPR) or UK privacy laws, an in-app privacy consent banner powered by Google UMP is presented to manage ad consent preferences.
+      </p>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>4. Apple App Privacy Details (App Store Label Summary)</h2>
+      <p>The table below summarizes our data practices according to Apple's App Store Privacy Details standard:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Type</th>
+              <th>Collected by 3rd-Party SDKs?</th>
+              <th>Linked to Your Identity?</th>
+              <th>Primary Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Child Health / Growth Data</strong></td>
+              <td>No (Local device storage only)</td>
+              <td>No</td>
+              <td>App Functionality (BMI &amp; Curve calculation)</td>
+            </tr>
+            <tr>
+              <td><strong>Identifiers (IDFA / IDFV)</strong></td>
+              <td>Yes (AdMob SDK)</td>
+              <td>No</td>
+              <td>Third-Party Advertising / Analytics</td>
+            </tr>
+            <tr>
+              <td><strong>Usage Data (Ad Taps / Impressions)</strong></td>
+              <td>Yes (AdMob SDK)</td>
+              <td>No</td>
+              <td>Third-Party Advertising / Analytics</td>
+            </tr>
+            <tr>
+              <td><strong>Diagnostics (Crash / Performance)</strong></td>
+              <td>Yes (Google SDKs)</td>
+              <td>No</td>
+              <td>App Performance &amp; Fraud Prevention</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>5. Children's Privacy</h2>
+      <p>
+        The Application is designed for use by parents, legal guardians, caregivers, pediatricians, and health professionals
+        to track and assess child growth patterns against clinical pediatric reference tables (ages 2 through 20 years).
+      </p>
+      <p>
+        We do not knowingly solicit or collect personal identification information directly from children under 13.
+        All child records entered in the app remain strictly stored on the device under the control of the device owner.
+      </p>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>6. Data Retention &amp; Data Deletion Rights</h2>
+      <p>
+        Because your growth records and child profiles are stored exclusively on your device, you retain full control over data retention and deletion at all times:
+      </p>
+      <ul>
+        <li><strong>Deleting Individual Records or Profiles:</strong> You can delete any measurement entry or child profile directly within the app using the in-app delete buttons on the Profile or History screens.</li>
+        <li><strong>Deleting All Data:</strong> To permanently delete all stored app data, you can clear the Application's storage via device settings or uninstall the Application from your device.</li>
+      </ul>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>7. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect changes in legal requirements or application features.
+        Any updates will be published on this page with a revised "Last updated" date.
+      </p>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>8. Contact Us</h2>
+      <p>If you have any questions or feedback regarding this Privacy Policy or data privacy practices, please contact us at:</p>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:tedrasoft@gmail.com">tedrasoft@gmail.com</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
