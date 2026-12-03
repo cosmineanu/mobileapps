@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mismatched: Images & Categories - Official App Page</title>
-  <meta name="description" content="Mismatched: Images & Categories is an addictive visual puzzle game for iPhone and iPad. Swap pictures to match categories and solve hundreds of clever brain teasers in 6 languages.">
+  <meta name="description" content="Mismatched: Images & Categories is an addictive visual category-sorting puzzle game for Android, iPhone, and iPad. Swap picture cards to match categories and solve hundreds of clever brain teasers in 6 languages.">
   <link rel="icon" type="image/png" href="app-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,6 +76,32 @@
       font-weight: 700;
       letter-spacing: 0.5px;
       color: var(--text-main);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: #000;
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .header-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
     }
 
     .hero {
@@ -151,14 +177,14 @@
       }
     }
 
-    .app-store-btn {
+    .store-btn {
       display: inline-flex;
       align-items: center;
       gap: 12px;
       background: #000;
       border: 1.5px solid rgba(255, 255, 255, 0.4);
       color: #fff;
-      padding: 12px 24px;
+      padding: 12px 22px;
       border-radius: 14px;
       text-decoration: none;
       font-weight: 700;
@@ -166,16 +192,15 @@
       box-shadow: 0 8px 24px rgba(0,0,0,0.5);
     }
 
-    .app-store-btn:hover {
+    .store-btn:hover {
       transform: translateY(-2px);
       border-color: var(--accent);
       box-shadow: 0 12px 30px rgba(255, 196, 0, 0.25);
     }
 
-    .app-store-btn svg {
-      width: 28px;
-      height: 28px;
-      fill: #fff;
+    .store-btn svg {
+      width: 26px;
+      height: 26px;
     }
 
     .btn-text {
@@ -185,7 +210,7 @@
     }
 
     .btn-text .subtext {
-      font-size: 0.72rem;
+      font-size: 0.70rem;
       font-weight: 400;
       opacity: 0.8;
       text-transform: uppercase;
@@ -193,7 +218,7 @@
     }
 
     .btn-text .maintext {
-      font-size: 1.15rem;
+      font-size: 1.10rem;
       font-weight: 700;
       line-height: 1.1;
     }
@@ -439,12 +464,12 @@
       <img src="app-icon.png" alt="Mismatched App Icon" class="brand-icon">
       <span class="brand-title">Mismatched: Images & Categories</span>
     </a>
-    <div class="header-action">
-      <a href="https://apps.apple.com/sa/app/mismatched-images-categories/id972429993" target="_blank" rel="noopener" class="app-store-btn" style="padding: 8px 18px; border-radius: 10px;">
-        <span class="btn-text">
-          <span class="subtext">Available on</span>
-          <span class="maintext" style="font-size: 0.95rem;">App Store</span>
-        </span>
+    <div class="header-actions">
+      <a href="https://play.google.com/store/apps/details?id=com.tedrasoft.mismatched" target="_blank" rel="noopener" class="header-btn">
+        <span>Google Play</span>
+      </a>
+      <a href="https://apps.apple.com/us/app/mismatched-images-categories/id972429993" target="_blank" rel="noopener" class="header-btn">
+        <span>App Store</span>
       </a>
     </div>
   </header>
@@ -452,13 +477,28 @@
   <!-- Hero Section -->
   <section class="hero">
     <div class="hero-content">
-      <div class="hero-badge">★ New Version 3.19 Available</div>
+      <div class="hero-badge">★ New Version 3.22 Available</div>
       <h1>Swap, Match & Solve <span>Visual Puzzles</span></h1>
-      <p>Challenge your brain with hundreds of clever photographic category puzzles. Swap picture tiles two at a time to organize columns into matching categories!</p>
+      <p>Challenge your brain with hundreds of handcrafted photographic category puzzles. Swap picture tiles two at a time on a real corkboard grid to organize columns into matching categories!</p>
 
       <div class="cta-group">
-        <a href="https://apps.apple.com/sa/app/mismatched-images-categories/id972429993" target="_blank" rel="noopener" class="app-store-btn">
-          <svg viewBox="0 0 170 170">
+        <!-- Google Play Store Button -->
+        <a href="https://play.google.com/store/apps/details?id=com.tedrasoft.mismatched" target="_blank" rel="noopener" class="store-btn">
+          <svg viewBox="0 0 512 512">
+            <path fill="#410593" d="M7.2,16.5 C3.3,20.6,1,26.8,1,34.8 L1,477.2 C1,485.2,3.3,491.4,7.2,495.5 L8.5,496.8 L269.4,255.9 L269.4,254.1 L8.5,15.2 L7.2,16.5 Z"/>
+            <path fill="#32A071" d="M355.6,342.1 L269.4,255.9 L269.4,254.1 L355.6,167.9 L357.5,169 L420.2,204.6 C438,214.7,438,231.3,420.2,241.4 L357.5,277 L355.6,342.1 Z"/>
+            <path fill="#F2A600" d="M357.5,342.1 L269.4,254.1 L7.2,495.5 C13,501.7,22.6,502.6,33.5,496.4 L357.5,342.1 Z"/>
+            <path fill="#21A1F1" d="M357.5,169.9 L33.5,15.6 C22.6,9.4,13,10.3,7.2,16.5 L269.4,257.9 L357.5,169.9 Z"/>
+          </svg>
+          <span class="btn-text">
+            <span class="subtext">GET IT ON</span>
+            <span class="maintext">Google Play</span>
+          </span>
+        </a>
+
+        <!-- Apple App Store Button -->
+        <a href="https://apps.apple.com/us/app/mismatched-images-categories/id972429993" target="_blank" rel="noopener" class="store-btn">
+          <svg viewBox="0 0 170 170" fill="#fff">
             <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.07-7.73-7.85-12.08-14.34-7.5-11.21-13.4-23.77-17.71-37.68-4.31-13.91-6.46-27.18-6.46-39.81 0-14.82 3.8-27.42 11.41-37.8 7.61-10.38 17.38-15.7 29.31-15.96 5.8 0 12.08 1.63 18.84 4.88 6.76 3.25 11.23 4.93 13.41 5.04 1.74-.22 6.52-2 14.34-5.35 7.82-3.35 14.34-4.83 19.56-4.45 13.91 1.09 25.13 6.64 33.67 16.64-12.18 7.39-18.17 17.5-17.97 30.34.22 10.22 4.14 18.86 11.75 25.92 7.61 7.06 16.75 11.09 27.42 12.08-2.61 8.27-5.98 16.53-10.12 24.78zM119.22 31.43c0-7.17 2.61-14.02 7.83-20.55 5.22-6.53 11.74-10.5 19.56-11.91.43 1.09.65 2.18.65 3.26 0 7.18-2.72 14.24-8.16 21.19-5.44 6.96-12.07 10.88-19.88 11.75v-3.74z"/>
           </svg>
           <span class="btn-text">
@@ -485,7 +525,7 @@
       <div class="feature-card">
         <div class="feature-icon">🧩</div>
         <h3>Hundreds of Visual Levels</h3>
-        <p>Explore Easy, Medium, and Hard level packs featuring dozens of varied categories from Animals and Vehicles to Cooking and Astronomy.</p>
+        <p>Explore Easy, Medium, Hard, Winter, and Extra level packs featuring over 270 handcrafted categories from Animals to Astronomy.</p>
       </div>
 
       <div class="feature-card">
@@ -497,7 +537,7 @@
       <div class="feature-card">
         <div class="feature-icon">💡</div>
         <h3>Smart Hints System</h3>
-        <p>Never get stuck! Use intelligent hints that highlight items belonging together, allowing you to solve even the trickiest boards.</p>
+        <p>Never get stuck! Use intelligent hints that highlight mismatched items belonging together, allowing you to solve even the trickiest boards.</p>
       </div>
 
       <div class="feature-card">
@@ -514,7 +554,7 @@
 
       <div class="feature-card">
         <div class="feature-icon">✈️</div>
-        <h3>Play Anytime Offline</h3>
+        <h3>Play Anywhere Offline</h3>
         <p>No Wi-Fi or cellular connection required to play. Enjoy peaceful puzzling on planes, trains, or your daily commute.</p>
       </div>
     </div>
@@ -571,7 +611,7 @@
       <div class="gallery-item">
         <img src="header_banner_3840x1646.png" alt="Header Banner Preview">
         <div class="gallery-caption">
-          Mismatched: Official Banner
+          Mismatched: Official Feature Banner
           <span>Artwork</span>
         </div>
       </div>
@@ -595,11 +635,14 @@
   <!-- Footer -->
   <footer>
     <div class="footer-links">
-      <a href="https://apps.apple.com/sa/app/mismatched-images-categories/id972429993" target="_blank" rel="noopener">App Store Listing</a>
-      <a href="privacy-policy-m-ios.html">Privacy Policy</a>
+      <a href="https://play.google.com/store/apps/details?id=com.tedrasoft.mismatched" target="_blank" rel="noopener">Google Play Listing</a>
+      <a href="https://apps.apple.com/us/app/mismatched-images-categories/id972429993" target="_blank" rel="noopener">App Store Listing</a>
+      <a href="https://play.google.com/store/apps/developer?id=Cooler" target="_blank" rel="noopener">More Games</a>
+      <a href="privacy-policy-m.html">Android Privacy Policy</a>
+      <a href="privacy-policy-m-ios.html">iOS Privacy Policy</a>
       <a href="mailto:support@tedrasoft.com">Support & Feedback</a>
     </div>
-    <p class="copyright">© 2026 Tedrasoft. Apple, the Apple logo, iPhone, and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+    <p class="copyright">© 2026 Tedrasoft. Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo, iPhone, and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
   </footer>
 
 </body>
