@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acertijos — Juego de Adivinanzas y Lógica en Español (iOS y Android)</title>
+  <meta name="description" content="Acertijos es un divertido juego de adivinanzas, ingenio y lógica 100% en español para iPhone, iPad y Android. Resuelve 157 niveles offline, desbloquea pistas y gana monedas gratis.">
+  <meta name="keywords" content="acertijos, adivinanzas, juegos de logica, juegos mentales en espanol, acertijos con respuesta, juegos sin internet gratis, android, iphone, ipad">
+  <link rel="canonical" href="https://cosmineanu.github.io/mobileapps/acertijos">
+  <link rel="icon" type="image/png" href="app-icon.png">
+  <link rel="apple-touch-icon" href="app-icon.png">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Acertijos — 157 Adivinanzas y Retos de Lógica en Español">
+  <meta property="og:description" content="Pon a prueba tu mente con 157 acertijos de ingenio y palabras. Juega gratis y sin internet en iPhone, iPad y Android.">
+  <meta property="og:url" content="https://cosmineanu.github.io/mobileapps/acertijos">
+  <meta property="og:image" content="https://cosmineanu.github.io/mobileapps/acertijos/search_results_1920x1280.png">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Acertijos — Adivinanzas y Lógica en Español">
+  <meta name="twitter:description" content="157 niveles offline, pistas inteligentes y bonos diarios. Disponible gratis en App Store y Google Play.">
+  <meta name="twitter:image" content="https://cosmineanu.github.io/mobileapps/acertijos/search_results_1920x1280.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Acertijos",
+    "operatingSystem": "iOS, Android",
+    "applicationCategory": "GameApplication",
+    "applicationSubCategory": "Word & Trivia",
+    "inLanguage": "es",
+    "description": "Juego gratuito de 157 acertijos, adivinanzas y lógica en español para iPhone, iPad y Android. Funciona sin conexión a Internet.",
+    "url": "https://cosmineanu.github.io/mobileapps/acertijos",
+    "downloadUrl": [
+      "https://apps.apple.com/app/id1272608375",
+      "https://play.google.com/store/apps/details?id=com.dragos.acertijos"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Dos personas viajan en coche. La de menor edad es hija de la de mayor edad, pero la mayor no es su padre. ¿Quién es?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La madre (Nivel 1 de Acertijos)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Aliméntame y viviré, dame agua y moriré. ¿Quién soy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "El fuego (Nivel 3 de Acertijos)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Plata no es, ¿qué es?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Plátano (Nivel 5 de Acertijos)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "El que lo compra nunca lo usa y el que lo usa nunca lo ve, ¿qué es?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "El ataúd (Nivel 8 de Acertijos)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Un edificio tiene siete pisos que se llaman como los días de la semana: lunes, martes, miércoles, etc. ¿Cómo se llamará al ascensor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Con el botón (Nivel 9 de Acertijos)."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-center: #FFFDF9;
+      --bg-mid: #FFF4F1;
+      --bg-edge: #FCE2DE;
+      --surface: #FFFFFF;
+      --surface-soft: #FFF5F3;
+      --border: #F2D2CE;
+      --bevel: #E3C5C1;
+      --primary: #D93040;
+      --primary-bright: #E83B4B;
+      --primary-dark: #A61C29;
+      --text-main: #2D0A0F;
+      --text-muted: #7A4248;
+      --gold: #F6C343;
+      --gold-soft: #FFF8E1;
+      --gold-dark: #B45309;
+      --emerald: #1F9D55;
+      --emerald-dark: #15803D;
+      --shadow-card: 0 14px 34px rgba(45, 10, 15, 0.08);
+      --shadow-hero: 0 24px 52px rgba(45, 10, 15, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, var(--bg-center) 0%, var(--bg-mid) 45%, var(--bg-edge) 100%);
+      background-color: var(--bg-mid);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      box-shadow: 0 6px 14px rgba(45, 10, 15, 0.14), 0 0 0 2px #FFFFFF;
+      object-fit: cover;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.05;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mini-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mini-cta.ios {
+      background: var(--text-main);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #140507;
+    }
+
+    .mini-cta.android {
+      background: var(--emerald);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--emerald-dark);
+    }
+
+    .mini-cta:hover {
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 640px) {
+      .header-actions {
+        display: none;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 44px auto 64px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 32px;
+        margin-top: 28px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 18px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.4rem, 4.6vw, 3.45rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    @media (max-width: 920px) {
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    /* Signature Arcade Letter Tiles in Hero */
+    .hero-tiles {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 920px) {
+      .hero-tiles {
+        justify-content: center;
+      }
+    }
+
+    .tile {
+      width: 44px;
+      height: 46px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1.5px solid var(--bevel);
+      box-shadow: 0 4px 0 var(--bevel), 0 8px 16px rgba(45, 10, 15, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--text-main);
+    }
+
+    .tile.gold {
+      background: var(--gold);
+      border-color: var(--gold-dark);
+      box-shadow: 0 4px 0 #D99B1C, 0 8px 16px rgba(180, 83, 9, 0.18);
+    }
+
+    .tile-note {
+      margin-left: 8px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      background: #E8F8EE;
+      border: 1px solid #A7E3BE;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .cta-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 920px) {
+      .cta-group {
+        justify-content: center;
+      }
+    }
+
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--text-main);
+      border: 2px solid var(--text-main);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 15px;
+      text-decoration: none;
+      font-weight: 800;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      box-shadow: 0 5px 0 #140507, 0 12px 26px rgba(45, 10, 15, 0.18);
+    }
+
+    .store-btn.play {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      box-shadow: 0 5px 0 var(--primary-dark), 0 12px 26px rgba(217, 48, 64, 0.25);
+    }
+
+    .store-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .store-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .btn-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .btn-text .subtext {
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0.88;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .btn-text .maintext {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .hero-media {
+      position: relative;
+    }
+
+    .hero-img-card {
+      width: 100%;
+      border-radius: 22px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-hero);
+      transition: transform 0.25s ease;
+      display: block;
+      cursor: pointer;
+    }
+
+    .hero-img-card:hover {
+      transform: scale(1.015);
+    }
+
+    /* Section Containers */
+    .section {
+      max-width: 1200px;
+      margin: 72px auto;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      font-weight: 700;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Features Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--gold), var(--primary));
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.28rem;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* Interactive Sample Riddles (SEO + Playable Teaser) */
+    .riddles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .riddle-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .riddle-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .riddle-tag {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--primary);
+    }
+
+    .riddle-reward {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .riddle-question {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    details.riddle-answer {
+      margin-top: auto;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    details.riddle-answer summary {
+      cursor: pointer;
+      font-weight: 900;
+      color: var(--primary);
+      font-size: 0.92rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.riddle-answer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.riddle-answer[open] summary {
+      margin-bottom: 6px;
+    }
+
+    .answer-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--emerald-dark);
+    }
+
+    /* Gallery */
+    .banner-card {
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-hero);
+      margin-bottom: 44px;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .banner-card:hover {
+      transform: scale(1.01);
+    }
+
+    .banner-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .gallery-block-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      color: var(--text-main);
+      margin: 34px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gallery-grid-portrait {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      margin-bottom: 38px;
+    }
+
+    .gallery-grid-landscape {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 22px;
+      margin-bottom: 38px;
+    }
+
+    .gallery-item {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .gallery-caption {
+      padding: 13px 16px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      background: var(--surface);
+      border-top: 1.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .gallery-caption span {
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      background: var(--surface-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* Bottom Highlight Banner */
+    .lang-banner {
+      max-width: 1200px;
+      margin: 64px auto;
+      padding: 42px 28px;
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: var(--shadow-hero);
+    }
+
+    .lang-banner h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .lang-banner p {
+      color: var(--text-muted);
+      font-size: 1.06rem;
+      font-weight: 700;
+      max-width: 660px;
+      margin: 0 auto 24px;
+    }
+
+    .flags-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .flag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    /* Lightbox Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 3000;
+      inset: 0;
+      background: rgba(45, 10, 15, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-wrapper {
+      position: relative;
+      max-width: 94vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .modal-content {
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      border: 2px solid var(--gold);
+    }
+
+    .modal-caption {
+      margin-top: 14px;
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      text-align: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -48px;
+      right: 0;
+      color: #FFFFFF;
+      font-size: 1.9rem;
+      cursor: pointer;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.16);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1.5px solid var(--border);
+      padding: 40px 24px 32px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .copyright {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand">
+      <img src="app-icon.png" alt="Icono de Acertijos" class="brand-icon">
+      <div class="brand-text">
+        <span class="brand-title">Acertijos</span>
+        <span class="brand-sub">157 Retos en Español</span>
+      </div>
+    </a>
+    <div class="header-actions">
+      <a href="https://apps.apple.com/app/id1272608375" target="_blank" rel="noopener" class="mini-cta ios">
+        App Store (iOS)
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=com.dragos.acertijos" target="_blank" rel="noopener" class="mini-cta android">
+        Google Play (Android)
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="badge-dot"></span> 157 Acertijos · 100% En Español · Offline</div>
+      <h1>Piensa, Descubre y <span>Desafía Tu Mente</span></h1>
+      <p>Disfruta de 157 adivinanzas de ingenio, juegos de palabras y lógica para entrenar tu cerebro en cualquier momento, sin conexión a Internet.</p>
+
+      <div class="hero-tiles">
+        <span class="tile gold">M</span>
+        <span class="tile gold">E</span>
+        <span class="tile">N</span>
+        <span class="tile">T</span>
+        <span class="tile">E</span>
+        <span class="tile-note">Gratis en iOS y Android</span>
+      </div>
+
+      <div class="cta-group">
+        <a href="https://apps.apple.com/app/id1272608375" target="_blank" rel="noopener" class="store-btn">
+          <svg viewBox="0 0 170 170" aria-hidden="true">
+            <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.07-7.73-7.85-12.08-14.34-7.5-11.21-13.4-23.77-17.71-37.68-4.31-13.91-6.46-27.18-6.46-39.81 0-14.82 3.8-27.42 11.41-37.8 7.61-10.38 17.38-15.7 29.31-15.96 5.8 0 12.08 1.63 18.84 4.88 6.76 3.25 11.23 4.93 13.41 5.04 1.74-.22 6.52-2 14.34-5.35 7.82-3.35 14.34-4.83 19.56-4.45 13.91 1.09 25.13 6.64 33.67 16.64-12.18 7.39-18.17 17.5-17.97 30.34.22 10.22 4.14 18.86 11.75 25.92 7.61 7.06 16.75 11.09 27.42 12.08-2.61 8.27-5.98 16.53-10.12 24.78zM119.22 31.43c0-7.17 2.61-14.02 7.83-20.55 5.22-6.53 11.74-10.5 19.56-11.91.43 1.09.65 2.18.65 3.26 0 7.18-2.72 14.24-8.16 21.19-5.44 6.96-12.07 10.88-19.88 11.75v-3.74z"/>
+          </svg>
+          <span class="btn-text">
+            <span class="subtext">Descárgalo en el</span>
+            <span class="maintext">App Store</span>
+          </span>
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=com.dragos.acertijos" target="_blank" rel="noopener" class="store-btn play">
+          <svg viewBox="0 0 512 512" aria-hidden="true">
+            <path d="M325.8 243.8L84.8 4.8C80.6 1.4 75.2-.2 69.4.1 63.6.4 58.2 2.6 54.4 6.4L325.8 243.8zM32.1 39.4v433.2l238-216.6L32.1 39.4zM362.4 276.7l-36.6-32.9 36.6-32.9 83.1 47.4c13.7 7.8 13.7 20.6 0 28.4l-83.1 50zM54.4 505.6c3.8 3.8 9.2 6 15 6.3 5.8.3 11.2-1.3 15.4-4.7l241-239-271.4-237.1z"/>
+          </svg>
+          <span class="btn-text">
+            <span class="subtext">Disponible en</span>
+            <span class="maintext">Google Play</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <img src="search_results_1920x1280.png" alt="Vista previa de Acertijos en iPhone e iPad" class="hero-img-card" onclick="openModal('search_results_1920x1280.png', 'Acertijos — Nuevo Diseño Warm Ivory & Coral')">
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section">
+    <div class="section-title">
+      <h2>¿Por qué engancha Acertijos?</h2>
+      <p>Una experiencia clara, ágil y adaptada a teléfonos, tablets y plegables, sin prisas ni temporizadores.</p>
+    </div>
+
+    <div class="grid">
+      <div class="feature-card">
+        <div class="feature-icon">🧩</div>
+        <h3>157 Acertijos Únicos</h3>
+        <p>Adivinanzas clásicas, pensamiento lateral y juegos de palabras cuidadosamente escritos en español.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💡</div>
+        <h3>Pistas Inteligentes</h3>
+        <p>Revela una letra correcta, elimina letras sobrantes del teclado, consulta pistas o salta un nivel al día.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🪙</div>
+        <h3>Bono Diario y Cofres</h3>
+        <p>Recibe 10 monedas gratis al volver cada día (acumulables hasta 30) y un cofre extra cada 5 niveles resueltos.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Comparte con Amigos</h3>
+        <p>Reta a tus contactos por WhatsApp o redes enviando el acertijo con un solo toque desde el juego.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">✈️</div>
+        <h3>100% Jugable Offline</h3>
+        <p>No necesitas datos móviles ni Wi-Fi. Ideal para viajes en avión, metro o ratos libres en cualquier lugar.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Adaptado a Cada Pantalla</h3>
+        <p>Diseño fluido en iPhone, iPad, Android y pantallas plegables tanto en vertical como en horizontal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Playable Riddle Teasers (Great for Visitors & SEO) -->
+  <section class="section">
+    <div class="section-title">
+      <h2>Prueba 5 Acertijos Populares del Juego</h2>
+      <p>¿Podrás resolverlos antes de abrir la respuesta? En la app te esperan 157 desafíos.</p>
+    </div>
+
+    <div class="riddles-grid">
+      <article class="riddle-card">
+        <div class="riddle-top">
+          <span class="riddle-tag">Nivel 1 · Lógica</span>
+          <span class="riddle-reward">+4 Monedas</span>
+        </div>
+        <p class="riddle-question">Dos personas viajan en coche. La de menor edad es hija de la de mayor edad, pero la mayor no es su padre. ¿Quién es?</p>
+        <details class="riddle-answer">
+          <summary>Ver respuesta <span>▼</span></summary>
+          <div class="answer-text">LA MADRE</div>
+        </details>
+      </article>
+
+      <article class="riddle-card">
+        <div class="riddle-top">
+          <span class="riddle-tag">Nivel 3 · Ingenio</span>
+          <span class="riddle-reward">+4 Monedas</span>
+        </div>
+        <p class="riddle-question">Aliméntame y viviré, dame agua y moriré. ¿Quién soy?</p>
+        <details class="riddle-answer">
+          <summary>Ver respuesta <span>▼</span></summary>
+          <div class="answer-text">EL FUEGO</div>
+        </details>
+      </article>
+
+      <article class="riddle-card">
+        <div class="riddle-top">
+          <span class="riddle-tag">Nivel 5 · Palabras</span>
+          <span class="riddle-reward">+4 Monedas</span>
+        </div>
+        <p class="riddle-question">Plata no es, ¿qué es?</p>
+        <details class="riddle-answer">
+          <summary>Ver respuesta <span>▼</span></summary>
+          <div class="answer-text">PLÁTANO</div>
+        </details>
+      </article>
+
+      <article class="riddle-card">
+        <div class="riddle-top">
+          <span class="riddle-tag">Nivel 8 · Clásico</span>
+          <span class="riddle-reward">+4 Monedas</span>
+        </div>
+        <p class="riddle-question">El que lo compra nunca lo usa y el que lo usa nunca lo ve, ¿qué es?</p>
+        <details class="riddle-answer">
+          <summary>Ver respuesta <span>▼</span></summary>
+          <div class="answer-text">EL ATAÚD</div>
+        </details>
+      </article>
+
+      <article class="riddle-card">
+        <div class="riddle-top">
+          <span class="riddle-tag">Nivel 9 · Doble Sentido</span>
+          <span class="riddle-reward">+4 Monedas</span>
+        </div>
+        <p class="riddle-question">Un edificio tiene siete pisos que se llaman como los días de la semana: lunes, martes, miércoles, etc. ¿Cómo se llamará al ascensor?</p>
+        <details class="riddle-answer">
+          <summary>Ver respuesta <span>▼</span></summary>
+          <div class="answer-text">CON EL BOTÓN</div>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="section">
+    <div class="banner-card" onclick="openModal('header_banner_3840x1646.png', 'Acertijos — Desafía Tu Mente')">
+      <img src="header_banner_3840x1646.png" alt="Banner oficial de Acertijos">
+    </div>
+
+    <div class="section-title">
+      <h2>Capturas de Pantalla</h2>
+      <p>Haz clic en cualquier captura para ver el nuevo diseño en tamaño completo.</p>
+    </div>
+
+    <div class="gallery-block-title">📱 iPhone y Android en Vertical</div>
+    <div class="gallery-grid-portrait">
+      <div class="gallery-item" onclick="openModal('screenshot_phone_1.png', 'Pantalla de Inicio — Bono Diario y Progreso')">
+        <img src="screenshot_phone_1.png" alt="Pantalla de Inicio Acertijos">
+        <div class="gallery-caption">Inicio y Progreso <span>Vertical</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openModal('screenshot_phone_2.png', 'Acertijo #1 — Tablero de Letras')">
+        <img src="screenshot_phone_2.png" alt="Pantalla de Juego Acertijos">
+        <div class="gallery-caption">Nivel 1: Tablero <span>Vertical</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openModal('screenshot_phone_3.png', 'Sistema de Pistas y Monedas')">
+        <img src="screenshot_phone_3.png" alt="Diálogo de Pistas Acertijos">
+        <div class="gallery-caption">Centro de Pistas <span>Vertical</span></div>
+      </div>
+    </div>
+
+    <div class="gallery-block-title">🖥️ Modo Horizontal, iPad Pro y Plegables</div>
+    <div class="gallery-grid-landscape">
+      <div class="gallery-item" onclick="openModal('screenshot_phone_landscape_1.png', 'Victoria y Compartir — Modo Horizontal')">
+        <img src="screenshot_phone_landscape_1.png" alt="Victoria en Horizontal">
+        <div class="gallery-caption">¡Acertijo Resuelto! <span>Horizontal</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openModal('screenshot_phone_landscape_2.png', 'Selector de Niveles — 157 Acertijos')">
+        <img src="screenshot_phone_landscape_2.png" alt="Selector de Niveles">
+        <div class="gallery-caption">Mapa de 157 Niveles <span>Horizontal</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openModal('screenshot_tablet_landscape_1.png', 'iPad Pro 13 — Tablero Amplio')">
+        <img src="screenshot_tablet_landscape_1.png" alt="Acertijos en iPad Pro">
+        <div class="gallery-caption">Juego en Tablet <span>iPad Pro</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openModal('screenshot_tablet_landscape_2.png', 'iPad Pro 13 — Victoria')">
+        <img src="screenshot_tablet_landscape_2.png" alt="Victoria en iPad Pro">
+        <div class="gallery-caption">Victoria en Tablet <span>iPad Pro</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openModal('screenshot_duo_1.png', 'Diseño Adaptable — Vista Doble')">
+        <img src="screenshot_duo_1.png" alt="Vista Adaptable 1">
+        <div class="gallery-caption">Vista Adaptable <span>Plegables</span></div>
+      </div>
+
+      <div class="gallery-item" onclick="openModal('screenshot_duo_2.png', 'Diseño Adaptable — Selector')">
+        <img src="screenshot_duo_2.png" alt="Vista Adaptable 2">
+        <div class="gallery-caption">Selector Adaptable <span>Plegables</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final Download Banner -->
+  <section class="section">
+    <div class="lang-banner">
+      <h3>¿Listo para resolver los 157 acertijos?</h3>
+      <p>Descarga Acertijos gratis en tu iPhone, iPad o Android y demuestra tu ingenio sin necesidad de Internet.</p>
+      <div class="flags-row">
+        <div class="flag-badge">🇪🇸 100% en Español</div>
+        <div class="flag-badge">✈️ Sin Conexión</div>
+        <div class="flag-badge">👨‍👩‍👧‍👦 Para Todas las Edades</div>
+        <div class="flag-badge">🪙 Monedas Diarias Gratis</div>
+      </div>
+      <div class="cta-group" style="justify-content: center;">
+        <a href="https://apps.apple.com/app/id1272608375" target="_blank" rel="noopener" class="store-btn">
+          <span class="btn-text">
+            <span class="subtext">Descárgalo en el</span>
+            <span class="maintext">App Store (iOS)</span>
+          </span>
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.dragos.acertijos" target="_blank" rel="noopener" class="store-btn play">
+          <span class="btn-text">
+            <span class="subtext">Disponible en</span>
+            <span class="maintext">Google Play (Android)</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="https://apps.apple.com/app/id1272608375" target="_blank" rel="noopener">App Store (iOS)</a>
+      <a href="https://play.google.com/store/apps/details?id=com.dragos.acertijos" target="_blank" rel="noopener">Google Play (Android)</a>
+      <a href="politica_privacidad_acertijos-v2.html" target="_blank">Política de Privacidad (Android)</a>
+      <a href="politica_privacidad_acertijos-ios.html" target="_blank">Política de Privacidad (iOS)</a>
+    </div>
+    <p class="copyright">© 2026 Acertijos. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal" id="imageModal" onclick="closeModal(event)">
+    <div class="modal-wrapper">
+      <div class="modal-close" onclick="closeModal(event)" aria-label="Cerrar">&times;</div>
+      <img class="modal-content" id="modalImg" alt="Captura ampliada">
+      <div class="modal-caption" id="modalCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(src, caption) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('modalCaption').textContent = caption || '';
+      document.getElementById('imageModal').classList.add('active');
+    }
+
+    function closeModal(event) {
+      if (event.target.classList.contains('modal') || event.target.classList.contains('modal-close') || event.target.classList.contains('modal-wrapper')) {
+        document.getElementById('imageModal').classList.remove('active');
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.getElementById('imageModal').classList.remove('active');
+      }
+    });
+  </script>
+
+</body>
+</html>
