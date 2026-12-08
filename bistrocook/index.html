@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bistro Cook — Support & Game Info</title>
+  <meta name="description" content="Official support, info, and privacy details for Bistro Cook on iOS. Test your culinary speed in the ultimate kitchen cooking game!" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <style>
+    :root {
+      --primary: #d9381e;
+      --primary-dark: #b0230c;
+      --accent: #f59e0b;
+      --bg-gradient-start: #fff8f0;
+      --bg-gradient-end: #ffede0;
+      --card-bg: #ffffff;
+      --text-dark: #1f2937;
+      --text-muted: #6b7280;
+      --border-color: #fee2e2;
+      --shadow: 0 10px 25px -5px rgba(217, 56, 30, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+      color: var(--text-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navigation */
+    header {
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(217, 56, 30, 0.15);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    }
+
+    .brand span {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--primary);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn-privacy {
+      padding: 8px 16px;
+      border: 1px solid var(--primary);
+      border-radius: 20px;
+      color: var(--primary);
+    }
+
+    .btn-privacy:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 60px 0 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      line-height: 1.15;
+      font-weight: 900;
+      color: #111827;
+      margin-bottom: 16px;
+    }
+
+    .hero-content h1 span {
+      color: var(--primary);
+      display: block;
+    }
+
+    .hero-content p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .appstore-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #000;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .appstore-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    }
+
+    .appstore-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: #fff;
+    }
+
+    .btn-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .btn-text .sub {
+      font-size: 0.75rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    .btn-text .main {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .hero-media {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .logo-hero {
+      max-width: 80%;
+      height: auto;
+      filter: drop-shadow(0 15px 25px rgba(217, 56, 30, 0.2));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .chef-hero {
+      position: absolute;
+      bottom: -30px;
+      right: -10px;
+      width: 140px;
+      height: auto;
+      transform: rotate(5deg);
+      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.15));
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Features Section */
+    .section-title {
+      text-align: center;
+      margin: 60px 0 36px;
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-top: 6px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      transition: transform 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .feature-icon {
+      width: 54px;
+      height: 54px;
+      margin-bottom: 16px;
+      object-fit: contain;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Screenshots Section */
+    .gallery-container {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 10px 5px 30px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .gallery-container::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .gallery-container::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.05);
+      border-radius: 4px;
+    }
+
+    .gallery-container::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .screenshot-item {
+      flex: 0 0 auto;
+      width: 240px;
+      scroll-snap-align: center;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+      border: 3px solid #fff;
+      transition: transform 0.2s;
+    }
+
+    .screenshot-item:hover {
+      transform: scale(1.03);
+    }
+
+    .screenshot-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Support & FAQ Section */
+    .support-section {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      margin-bottom: 60px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    .faq-item h4 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .faq-item p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .contact-card {
+      margin-top: 36px;
+      padding: 24px;
+      background: linear-gradient(135deg, #fff5f2, #ffebe6);
+      border-radius: 12px;
+      border-left: 4px solid var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .contact-info h4 {
+      font-size: 1.15rem;
+      color: var(--text-dark);
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-btn {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .contact-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(217, 56, 30, 0.15);
+      padding: 30px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    footer .footer-links {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 868px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chef-hero {
+        display: none;
+      }
+
+      .contact-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Navigation -->
+    <header>
+      <a href="#" class="brand">
+        <img src="assets/icon.png" alt="Bistro Cook Icon" />
+        <span>Bistro Cook</span>
+      </a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#support">Support & FAQ</a>
+        <a href="privacy-policy_bistro.html" class="btn-privacy">Privacy Policy</a>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Master the Kitchen in <span>Bistro Cook</span></h1>
+        <p>Test your culinary speed and order management in the ultimate fast-paced kitchen arcade challenge on iOS!</p>
+        <div class="hero-actions">
+          <a href="https://apps.apple.com/us/app/bistro-cook/id1377611305" target="_blank" rel="noopener" class="appstore-btn">
+            <svg viewBox="0 0 384 512">
+              <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 52.3-14.7 69.5-34.3z"/>
+            </svg>
+            <div class="btn-text">
+              <span class="sub">Download on the</span>
+              <span class="main">App Store</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="assets/logo.png" alt="Bistro Cook Logo" class="logo-hero" />
+        <img src="assets/chef.png" alt="Chef Character" class="chef-hero" />
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+      <div class="section-title">
+        <h2>Game Features</h2>
+        <p>Everything you need to run a top-tier virtual bistro!</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <img src="assets/pan.png" alt="Cooking Pan" class="feature-icon" />
+          <h3>Fast-Paced Cooking</h3>
+          <p>Fry, grill, slice, and assemble complex customer orders before time runs out!</p>
+        </div>
+
+        <div class="feature-card">
+          <img src="assets/beef.png" alt="Steaks & Meats" class="feature-icon" />
+          <h3>Varied Menu</h3>
+          <p>Cook eggs, steaks, fish, shrimp, fries, sausages, meatballs, and more.</p>
+        </div>
+
+        <div class="feature-card">
+          <img src="assets/chef.png" alt="Assistant Chef" class="feature-icon" />
+          <h3>Hire Assistant Chef</h3>
+          <p>Overwhelmed by orders? Hire an assistant chef to manage cooking timers!</p>
+        </div>
+
+        <div class="feature-card">
+          <img src="assets/shrimp.png" alt="Leaderboards" class="feature-icon" />
+          <h3>Game Center Scores</h3>
+          <p>Compete against chefs worldwide and claim your spot on global leaderboards.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots Gallery -->
+    <section id="screenshots">
+      <div class="section-title">
+        <h2>Screenshots</h2>
+        <p>Take a peek inside the Bistro Cook kitchen!</p>
+      </div>
+
+      <div class="gallery-container">
+        <div class="screenshot-item">
+          <img src="assets/screenshot1.png" alt="Bistro Cook Gameplay 1" />
+        </div>
+        <div class="screenshot-item">
+          <img src="assets/screenshot2.png" alt="Bistro Cook Gameplay 2" />
+        </div>
+        <div class="screenshot-item">
+          <img src="assets/screenshot3.png" alt="Bistro Cook Gameplay 3" />
+        </div>
+        <div class="screenshot-item">
+          <img src="assets/screenshot4.png" alt="Bistro Cook Gameplay 4" />
+        </div>
+        <div class="screenshot-item">
+          <img src="assets/screenshot5.png" alt="Bistro Cook Gameplay 5" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Support & FAQ -->
+    <section id="support">
+      <div class="support-section">
+        <div class="section-title" style="margin: 0 0 20px 0; text-align: left;">
+          <h2>Support & Frequently Asked Questions</h2>
+          <p>Have questions about Bistro Cook? We're here to help.</p>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h4>🍳 How do I play Bistro Cook?</h4>
+            <p>Customers order various dishes shown in order speech bubbles. Drag ingredients into pans or onto cutting boards, watch the cooking doneness meter, and assemble dishes on plates before serving!</p>
+          </div>
+
+          <div class="faq-item">
+            <h4>💳 How do I restore my purchases?</h4>
+            <p>If you purchased "Remove Ads" or "Hire Assistant Chef", you can restore them anytime in the game menu by tapping the Settings icon and selecting "Restore Purchases".</p>
+          </div>
+
+          <div class="faq-item">
+            <h4>🔊 How can I toggle sound and music?</h4>
+            <p>Use the Audio and Music toggle icons located inside the Game Options menu to adjust or mute sound effects and background music.</p>
+          </div>
+
+          <div class="faq-item">
+            <h4>🔒 How is my privacy handled?</h4>
+            <p>We respect your privacy! Game progress is stored locally on your device. You can view or adjust your ad tracking preferences anytime in iOS Settings or via the in-game Privacy/GDPR options.</p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-info">
+            <h4>Still need assistance?</h4>
+            <p>Contact our support team directly via email and we'll be happy to help.</p>
+          </div>
+          <a href="mailto:tedrasoft@gmail.com?subject=Bistro%20Cook%20Support" class="contact-btn">Contact Support</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 TedraSoft / Dragos Cosmineanu. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="privacy-policy_bistro.html">Privacy Policy</a>
+        <span>•</span>
+        <a href="https://apps.apple.com/us/app/bistro-cook/id1377611305" target="_blank" rel="noopener">App Store Listing</a>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
