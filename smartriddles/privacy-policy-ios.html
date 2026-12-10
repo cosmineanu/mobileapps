@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iOS Privacy Policy - Smart Riddles - Brain Teasers</title>
+    <meta name="description" content="iOS Privacy Policy for Smart Riddles - Brain Teasers (com.tedrasoft.smartriddles, App ID 1065530749) on Apple App Store. Details on NSUserDefaults, Google AdMob, UMP, App Tracking Transparency, SKAdNetwork, and Apple StoreKit.">
+    <meta name="theme-color" content="#120004">
+
+    <style>
+        :root {
+            --bg-dark: #120004;
+            --bg-card: #2e040d;
+            --border-gold: rgba(245, 184, 0, 0.3);
+            --gold-primary: #f5b800;
+            --gold-light: #ffeb80;
+            --ruby-accent: #e11d48;
+            --text-white: #ffffff;
+            --text-muted: #e2a8b3;
+            --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.2) 0%, transparent 60%),
+                radial-gradient(circle at 85% 50%, rgba(245, 184, 0, 0.08) 0%, transparent 50%);
+            color: var(--text-white);
+            line-height: 1.7;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .header-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 18px;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 0 20px rgba(245, 184, 0, 0.4);
+            margin-bottom: 1rem;
+        }
+
+        .header-card h1 {
+            font-size: 2.15rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff 40%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        .content-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .platform-switch {
+            background: rgba(245, 184, 0, 0.1);
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 1.75rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--gold-primary);
+            margin: 2rem 0 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid rgba(245, 184, 0, 0.2);
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-white);
+            margin: 1.25rem 0 0.5rem;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 0.98rem;
+        }
+
+        ul {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.45rem;
+        }
+
+        code {
+            color: var(--gold-light);
+            background: rgba(245, 184, 0, 0.12);
+            padding: 0.12rem 0.42rem;
+            border-radius: 6px;
+            font-size: 0.88em;
+        }
+
+        a {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .back-nav a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(245, 184, 0, 0.15);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-light);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .back-nav a:hover {
+            background: var(--gold-primary);
+            color: #120004;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Navigation -->
+        <div class="back-nav">
+            <a href="index.html">&larr; Back to Presentation &amp; Support</a>
+            <a href="privacy-policy.html">View Android Privacy Policy &rarr;</a>
+        </div>
+
+        <!-- Header Card -->
+        <div class="header-card">
+            <img src="smart_riddles_icon.png" alt="Smart Riddles App Icon">
+            <h1>iOS Privacy Policy</h1>
+            <p style="color: var(--text-muted); margin-bottom: 0;">Smart Riddles - Brain Teasers for Apple App Store (iPhone &amp; iPad)</p>
+            <div class="meta-info">
+                <span>Developer: Dragos Cosmineanu / Tedrasoft</span>
+                <span>•</span>
+                <span>Bundle ID: <code>com.tedrasoft.smartriddles</code></span>
+                <span>•</span>
+                <span>Apple App ID: <code>1065530749</code></span>
+                <span>•</span>
+                <span>Updated: December 2026</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-card">
+            <div class="platform-switch">
+                This policy applies specifically to the <strong>iOS &amp; iPadOS</strong> version of Smart Riddles distributed on the Apple App Store (Bundle ID <code>com.tedrasoft.smartriddles</code>, App ID <code>1065530749</code>). Looking for the Google Play version? Read the <a href="privacy-policy.html">Android Privacy Policy (<code>com.smart.brain.riddles</code>)</a>.
+            </div>
+
+            <h2>1. Overview &amp; Scope</h2>
+            <p>This Privacy Policy describes how <strong>Dragos Cosmineanu / Tedrasoft</strong> ("we", "us", or "our") handles information in the iOS and iPadOS application <strong>Smart Riddles - Brain Teasers</strong> (Bundle Identifier <code>com.tedrasoft.smartriddles</code>, available on the <a href="https://apps.apple.com/us/app/smart-riddles-brain-teasers/id1065530749" target="_blank" rel="noopener">Apple App Store</a>).</p>
+
+            <h2>2. Information Collected &amp; Local Storage</h2>
+
+            <h3>A. Personal Identity Information (Not Collected)</h3>
+            <p>Smart Riddles does <strong>not</strong> require user accounts, Apple Sign-In, or personal registration. We do not collect or store your name, email address, phone number, contacts, or precise location on our servers.</p>
+
+            <h3>B. Local Game Progress (<code>NSUserDefaults</code>)</h3>
+            <p>Your solved riddles, current level, coin balance, unlocked clues, daily reward check-in timestamps, and sound settings are saved <strong>strictly locally on your iPhone or iPad</strong> using Apple's <code>NSUserDefaults</code> API (declared in our app privacy manifest under reason <code>CA92.1</code> for app-local persistence only). Tedrasoft does not sync or harvest this local game state on developer servers.</p>
+
+            <h3>C. Advertising &amp; Diagnostic Signals</h3>
+            <p>When advertising is initialized, third-party ad SDKs may process technical and advertising signals in accordance with your Apple tracking and regional consent choices:</p>
+            <ul>
+                <li><strong>Identifier for Advertisers (IDFA):</strong> Accessed <em>only</em> if you explicitly grant permission through Apple's App Tracking Transparency (ATT) prompt.</li>
+                <li><strong>Device &amp; App Metadata:</strong> Device model, iOS/iPadOS version, screen dimensions, system language, and app version.</li>
+                <li><strong>Coarse Location &amp; Interaction Events:</strong> Approximate location inferred from IP address, ad impressions/completions, and crash/performance telemetry.</li>
+            </ul>
+
+            <h2>3. Third-Party SDKs &amp; Apple Frameworks Used on iOS</h2>
+
+            <h3>A. Google Mobile Ads (AdMob) &amp; User Messaging Platform (UMP)</h3>
+            <p>On iOS, Smart Riddles uses <strong>Google Mobile Ads (AdMob)</strong> and <strong>Google UMP</strong> to serve interstitial ads and optional rewarded video ads (granting 10 free coins per completed video). Note that Appodeal is <strong>not</strong> included in the iOS app. In the EEA, UK, and Switzerland, UMP collects your consent preferences before requesting personalized ads.</p>
+            <ul>
+                <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google AdMob &amp; Advertising Privacy</a></li>
+                <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+            </ul>
+
+            <h3>B. Apple App Tracking Transparency (ATT) &amp; <code>SKAdNetwork</code></h3>
+            <p>On iOS 14.5+, Smart Riddles requests authorization via <code>ATTrackingManager</code> (<code>NSUserTrackingUsageDescription</code>) before accessing the IDFA for personalized advertising. If you choose <em>Ask App Not to Track</em>, the app will not access IDFA and relies on Apple's privacy-preserving <code>SKAdNetwork</code> attribution and non-personalized/contextual ads.</p>
+
+            <h3>C. Apple StoreKit In-App Purchases &amp; StoreKit Review</h3>
+            <p>Optional consumable coin packs (<code>smartriddles250coins</code> and <code>smartriddles600coins</code>) are processed entirely by <strong>Apple StoreKit</strong> and your Apple Account. Tedrasoft receives only verified transaction confirmations to credit your coins and never receives payment card details or personal Apple billing data. Optional rating prompts use Apple's native StoreKit review prompt.</p>
+
+            <h2>4. Encryption &amp; Privacy Manifest</h2>
+            <p>Smart Riddles uses standard HTTPS/TLS provided by Apple iOS networking and StoreKit APIs for secure communications with Apple and Google ad services, and declares <code>ITSAppUsesNonExemptEncryption = false</code> in <code>Info.plist</code>. Our <code>PrivacyInfo.xcprivacy</code> manifest explicitly documents local <code>NSUserDefaults</code> usage (<code>CA92.1</code>).</p>
+
+            <h2>5. Your Privacy Controls &amp; Data Deletion</h2>
+            <ul>
+                <li><strong>App Tracking Transparency:</strong> Open iOS <em>Settings &gt; Privacy &amp; Security &gt; Tracking</em> (or <em>Settings &gt; Smart Riddles</em>) to allow or revoke tracking at any time.</li>
+                <li><strong>In-App Privacy Options:</strong> Tap <strong>Privacy Options</strong> at the bottom of the app's home screen to manage UMP consent choices (or view tracking settings instructions where regional consent forms do not apply).</li>
+                <li><strong>Erase Local Game Data:</strong> Uninstalling Smart Riddles from your iPhone or iPad permanently deletes all locally stored <code>NSUserDefaults</code> progress and coin records.</li>
+            </ul>
+
+            <h2>6. Children's Privacy</h2>
+            <p>Smart Riddles is family-friendly and complies with COPPA and Apple App Store guidelines. We do not knowingly collect personal identity information from children under 13.</p>
+
+            <h2>7. Contact Information</h2>
+            <p>If you have questions or requests regarding this iOS Privacy Policy, please contact:</p>
+            <ul>
+                <li><strong>Developer:</strong> Dragos Cosmineanu / Tedrasoft</li>
+                <li><strong>Email:</strong> <a href="mailto:tedrasoft@gmail.com">tedrasoft@gmail.com</a></li>
+                <li><strong>iOS Bundle ID:</strong> <code>com.tedrasoft.smartriddles</code></li>
+                <li><strong>Apple App Store ID:</strong> <code>1065530749</code></li>
+            </ul>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Dragos Cosmineanu / Tedrasoft. All rights reserved.</p>
+            <p style="margin-top: 0.4rem;"><a href="index.html">Presentation &amp; Support Home</a> • <a href="privacy-policy-ios.html">iOS Privacy Policy</a> • <a href="privacy-policy.html">Android Privacy Policy</a></p>
+        </footer>
+    </div>
+
+</body>
+</html>
