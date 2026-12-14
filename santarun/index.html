@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Santa Run: Christmas Rescue | Endless runner for iPhone and iPad</title>
+  <meta name="description" content="Help Santa outrun polar bears, snowstorms and alien UFOs to save Christmas. Santa Run: Christmas Rescue is a festive endless runner for iPhone and iPad by Tedrasoft.">
+  <meta name="theme-color" content="#5b8ca1">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-itunes-app" content="app-id=1187196084">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cosmineanu.github.io/mobileapps/santarun/">
+  <link rel="canonical" href="https://cosmineanu.github.io/mobileapps/santarun/">
+  <meta property="og:title" content="Santa Run: Christmas Rescue">
+  <meta property="og:description" content="Help Santa outrun polar bears, snowstorms and UFOs to save Christmas.">
+  <meta property="og:image" content="https://cosmineanu.github.io/mobileapps/santarun/assets/img/screen-gameplay.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html"><img src="assets/img/icon.webp" alt="" width="40" height="40">Santa Run</a>
+    <ul>
+      <li><a class="link" href="#how-to-play">How to play</a></li>
+      <li><a class="link" href="#screenshots">Screenshots</a></li>
+      <li><a class="link" href="support.html">Support</a></li>
+      <li><a class="link" href="privacy.html">Privacy</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="title">
+    <canvas class="snowfall" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:1"></canvas>
+    <img class="moon" src="assets/img/moon.webp" alt="" aria-hidden="true">
+    <div class="mountains" aria-hidden="true"></div>
+    <div class="hills" aria-hidden="true"></div>
+    <img class="deco-house h1" src="assets/img/house2.webp" alt="" aria-hidden="true">
+    <img class="deco-lamp" src="assets/img/lamp.webp" alt="" aria-hidden="true">
+    <img class="deco-house h2" src="assets/img/house1.webp" alt="" aria-hidden="true">
+    <img class="deco-tree" src="assets/img/tree.webp" alt="" aria-hidden="true">
+    <div class="ground" aria-hidden="true"></div>
+    <div class="runner" aria-hidden="true"></div>
+    <div class="chaser" aria-hidden="true"><span></span></div>
+
+    <div class="hero-inner">
+      <div>
+        <h1 id="title"><img src="assets/img/logo.webp" alt="Santa Run: Christmas Rescue" width="878" height="305"></h1>
+        <p class="lead">Christmas is in danger! Run through the snowy village, dodge polar bears, blizzards and alien UFOs, and deliver every gift on time.</p>
+        <div class="ctas">
+          <a class="appstore" href="https://apps.apple.com/app/id1187196084" aria-label="Download Santa Run on the App Store">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+            <span><small>Download on the</small><strong>App Store</strong></span>
+          </a>
+          <a class="btn ghost" href="#how-to-play">How to play</a>
+        </div>
+      </div>
+      <div class="icon-card"><img src="assets/img/icon.webp" alt="Santa Run app icon" width="512" height="512"></div>
+    </div>
+  </section>
+
+  <section id="how-to-play" aria-labelledby="htp">
+    <div class="wrap">
+      <p class="eyebrow">How to play</p>
+      <h2 id="htp">Run, jump and pick the right shield</h2>
+      <p class="sub">Santa runs on his own. Your job is to keep him safe. Each danger has its own shield, so you need quick eyes and quick thumbs.</p>
+
+      <div class="grid cols-4" style="margin-top:34px">
+        <article class="card">
+          <div class="art"><img src="assets/img/btn-jump.webp" alt="" width="160" height="160"></div>
+          <h3>Jump</h3>
+          <p>Tap the jump button to leap over obstacles and grab the floating gifts.</p>
+        </article>
+        <article class="card">
+          <div class="art"><img src="assets/img/btn-rain.webp" alt="" width="160" height="160"></div>
+          <h3>Snow shield</h3>
+          <p>Storm clouds roll in? Raise the snowflake shield before the blizzard hits.</p>
+        </article>
+        <article class="card">
+          <div class="art"><img src="assets/img/btn-dog.webp" alt="" width="160" height="160"></div>
+          <h3>Bear shield</h3>
+          <p>Polar bears charge across the village. The paw shield keeps Santa safe.</p>
+        </article>
+        <article class="card">
+          <div class="art"><img src="assets/img/btn-alien.webp" alt="" width="160" height="160"></div>
+          <h3>Alien shield</h3>
+          <p>Yes, there are UFOs at the North Pole. Switch to the alien shield to dodge the beam.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="villains">
+    <div class="wrap">
+      <p class="eyebrow">Meet the trouble</p>
+      <h2 id="villains">Who's trying to stop Christmas?</h2>
+      <div class="grid cols-3" style="margin-top:30px">
+        <article class="card">
+          <div class="art"><img src="assets/img/bear.webp" alt="A running polar bear" width="215" height="152"></div>
+          <h3>Grumpy polar bears</h3>
+          <p>Fast, hungry and not fans of Christmas. Shield up or get knocked down.</p>
+        </article>
+        <article class="card">
+          <div class="art"><img src="assets/img/cloud.webp" alt="A storm cloud" width="257" height="156"></div>
+          <h3>Blizzard clouds</h3>
+          <p>A sudden snowstorm can freeze Santa in his tracks.</p>
+        </article>
+        <article class="card">
+          <div class="art"><img src="assets/img/ufo.webp" alt="A flying saucer" width="600" height="183"></div>
+          <h3>Gift-snatching UFOs</h3>
+          <p>Aliens want the presents too. Don't let their beam catch you.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots" aria-labelledby="shots">
+    <div class="wrap">
+      <p class="eyebrow">Screenshots</p>
+      <h2 id="shots">A cosy winter village, full of surprises</h2>
+      <div class="shots">
+        <figure>
+          <img src="assets/img/screen-gameplay.jpg" alt="Gameplay: Santa runs past snowy houses while gifts float above the rooftops" width="1316" height="905" loading="lazy">
+          <figcaption>Catch the floating gifts to earn extra lives</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/screen-menu.jpg" alt="Main menu of Santa Run: Christmas Rescue" width="1316" height="905" loading="lazy">
+          <figcaption>Climb the Game Center leaderboard</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="features">
+    <div class="wrap">
+      <p class="eyebrow">Features</p>
+      <h2 id="features">Why players love it</h2>
+      <div class="grid cols-3" style="margin-top:30px">
+        <article class="card">
+          <div class="art"><img src="assets/img/santa-jump.webp" alt="" width="309" height="306"></div>
+          <h3>Easy to learn</h3>
+          <p>One-touch controls that anyone can pick up, from kids to grandparents.</p>
+        </article>
+        <article class="card">
+          <div class="art"><img src="assets/img/gift1.webp" alt="" width="160" height="160"></div>
+          <h3>Collect gifts, earn lives</h3>
+          <p>Every gift you catch fills your stocking. Catch 9 gifts and Santa earns an extra life.</p>
+        </article>
+        <article class="card">
+          <div class="art"><img src="assets/img/life.webp" alt="" width="97" height="98"></div>
+          <h3>Leaderboards and achievements</h3>
+          <p>Compare distances with friends on Game Center and unlock achievements from 1,000 to 50,000 steps.</p>
+        </article>
+      </div>
+
+      <div class="grid cols-3 store-items" style="margin-top:22px">
+        <article class="card">
+          <span class="badge">Optional purchase</span>
+          <h3>9 Lives</h3>
+          <p>Out of lives? Get 9 more and keep your run going.</p>
+        </article>
+        <article class="card">
+          <span class="badge">Optional purchase</span>
+          <h3>+5 Lives</h3>
+          <p>Start every run with 5 extra lives, forever.</p>
+        </article>
+        <article class="card">
+          <span class="badge">Optional purchase</span>
+          <h3>No Ads</h3>
+          <p>Remove the full-screen ads between runs, forever.</p>
+        </article>
+      </div>
+      <p class="sub" style="margin-top:18px;font-size:.95rem">Santa Run is free to play. All purchases are optional. You can turn off in-app purchases in Screen Time settings on your device.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="get">
+    <div class="wrap">
+      <div class="cta-band">
+        <img class="icon" src="assets/img/icon.webp" alt="" width="512" height="512">
+        <div>
+          <h2 id="get">Christmas needs you!</h2>
+          <p>Santa Run: Christmas Rescue is free on iPhone and iPad.</p>
+        </div>
+        <a class="appstore" href="https://apps.apple.com/app/id1187196084" aria-label="Download Santa Run on the App Store">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+          <span><small>Download on the</small><strong>App Store</strong></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <img class="dev" src="assets/img/tedrasoft.webp" alt="Tedrasoft" width="432" height="126">
+      <small>© <span data-year>2026</span> Tedrasoft. All rights reserved.</small>
+    </div>
+    <nav aria-label="Footer">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="presentation.html">Presentation</a>
+      <a href="https://apps.apple.com/app/id1187196084">App Store</a>
+    </nav>
+  </div>
+  <div class="wrap"><small style="opacity:.7;margin-top:18px">Apple, the Apple logo, iPhone, iPad, App Store and Game Center are trademarks of Apple Inc., registered in the U.S. and other countries.</small></div>
+</footer>
+<script src="js/main.js" defer></script>
+</body>
+</html>

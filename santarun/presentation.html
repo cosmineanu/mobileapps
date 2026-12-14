@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presentation | Santa Run: Christmas Rescue</title>
+  <meta name="description" content="A short presentation of Santa Run: Christmas Rescue, a festive endless runner for iPhone and iPad by Tedrasoft.">
+  <meta name="theme-color" content="#5b8ca1">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    :root { --red:#b5262b; --red-dark:#8c1a1f; --ink:#1d2a3a; --muted:#55657a; --sky1:#5b8ca1; --sky2:#a7a3d1;
+      --font: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #0f1823; font-family: var(--font); color: var(--ink); overflow: hidden; }
+    .stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .deck { width: 1600px; height: 900px; position: relative; transform-origin: center center; flex: none; }
+    .slide {
+      position: absolute; inset: 0; border-radius: 6px; overflow: hidden;
+      background: #f7fbff; padding: 90px 110px;
+      opacity: 0; visibility: hidden; transition: opacity .35s ease;
+      display: flex; flex-direction: column;
+    }
+    .slide.active { opacity: 1; visibility: visible; }
+    .slide.sky { background: linear-gradient(180deg, var(--sky1) 0%, #7d97b8 55%, var(--sky2) 100%); color: #fff; }
+    .slide.sky::after { content:""; position:absolute; left:0; right:0; bottom:0; height:180px; background: url(assets/img/mountains.webp) bottom left / auto 100% repeat-x; opacity:.9; z-index:0; }
+    .slide > * { position: relative; z-index: 1; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 4px; font-weight: 800; color: var(--red); font-size: 24px; margin: 0 0 10px; }
+    .sky .eyebrow { color: #ffe7a3; }
+    h1 { font-size: 84px; line-height: 1.05; margin: 0; }
+    h2 { font-size: 64px; line-height: 1.08; margin: 0 0 28px; }
+    p, li { font-size: 32px; line-height: 1.45; }
+    .muted { color: var(--muted); }
+    .row { display: flex; gap: 50px; align-items: center; }
+    .grow { flex: 1; }
+    .cards { display: grid; gap: 30px; margin-top: 20px; }
+    .cards.c3 { grid-template-columns: repeat(3, 1fr); }
+    .cards.c4 { grid-template-columns: repeat(4, 1fr); }
+    .card { background: #fff; border-radius: 26px; padding: 30px; box-shadow: 0 14px 40px rgba(29,42,58,.12); text-align: center; }
+    .card img { height: 150px; width: auto; margin: 0 auto 16px; display: block; }
+    .card h3 { font-size: 34px; margin: 0 0 8px; }
+    .card p { font-size: 25px; margin: 0; color: var(--muted); line-height: 1.35; }
+    ul.big { margin: 0; padding-left: 1.1em; }
+    ul.big li { margin-bottom: 14px; }
+    ul.big li::marker { color: var(--red); }
+    .stat { font-size: 68px; font-weight: 900; color: var(--red); line-height: 1; }
+    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 10px; }
+    .shots img { width: 100%; border-radius: 22px; border: 8px solid #fff; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+    .flow { display: flex; align-items: center; gap: 18px; margin-top: 30px; }
+    .flow .step { background: #fff; border-radius: 26px; padding: 26px; text-align: center; flex: 1; box-shadow: 0 14px 40px rgba(29,42,58,.12); }
+    .flow .step img { height: 130px; margin: 0 auto 10px; display: block; }
+    .flow .step strong { display: block; font-size: 32px; }
+    .flow .step span { font-size: 23px; color: var(--muted); }
+    .flow .arrow { font-size: 54px; color: var(--red); font-weight: 900; }
+    .pill { display: inline-block; background: #fff2f2; color: var(--red); font-weight: 800; border-radius: 999px; padding: 6px 18px; font-size: 22px; margin-bottom: 12px; }
+    .appstore { display: inline-flex; align-items: center; gap: 14px; background: #000; color: #fff; text-decoration: none; padding: 16px 30px 16px 24px; border-radius: 16px; border: 2px solid #a6a6a6; }
+    .appstore svg { width: 42px; height: 42px; fill: #fff; }
+    .appstore small { display: block; font-size: 18px; }
+    .appstore strong { display: block; font-size: 34px; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-weight: 600; }
+    .runner { width: 300px; height: 300px; background: url(assets/img/santa-run-strip.webp) 0 0 / 1500% 100% no-repeat; animation: frames .75s steps(15, jump-none) infinite; }
+    @keyframes frames { to { background-position-x: 100%; } }
+    .controls { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; z-index: 10;
+      background: rgba(0,0,0,.45); padding: 8px 14px; border-radius: 999px; color: #fff; font: 600 14px var(--font); }
+    .controls button { background: rgba(255,255,255,.15); color: #fff; border: 0; border-radius: 999px; width: 36px; height: 36px; font-size: 18px; cursor: pointer; }
+    .controls button:hover { background: rgba(255,255,255,.3); }
+    .controls a { color: #fff; margin-left: 8px; }
+    .num { position: absolute; right: 40px; bottom: 30px; font-size: 20px; color: var(--muted); z-index: 2; }
+    .sky .num { color: rgba(255,255,255,.8); }
+    @media (prefers-reduced-motion: reduce) { .runner { animation: none; } .slide { transition: none; } }
+    @media print {
+      html, body { overflow: visible; background: #fff; height: auto; }
+      .stage { position: static; display: block; }
+      .deck { transform: none !important; width: auto; height: auto; }
+      .slide { position: relative; opacity: 1; visibility: visible; width: 1600px; height: 900px; page-break-after: always; break-after: page; }
+      .controls { display: none; }
+      @page { size: 1600px 900px; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="stage">
+  <div class="deck" id="deck" role="region" aria-roledescription="slide deck" aria-label="Santa Run presentation">
+
+    <!-- 1. Title -->
+    <section class="slide sky active" aria-label="Title">
+      <div class="row" style="flex:1">
+        <div class="grow">
+          <img src="assets/img/logo.webp" alt="Santa Run: Christmas Rescue" style="width:760px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.2))">
+          <p style="font-size:40px;margin:30px 0 0;text-shadow:0 2px 4px rgba(0,0,0,.2)">A festive endless runner for iPhone and iPad</p>
+          <p style="font-size:28px;opacity:.9;margin:6px 0 0">by Tedrasoft</p>
+        </div>
+        <img src="assets/img/icon.webp" alt="App icon" style="width:360px;border-radius:80px;box-shadow:0 24px 60px rgba(0,0,0,.35);transform:rotate(-4deg)">
+      </div>
+      <div class="num">1</div>
+    </section>
+
+    <!-- 2. Concept -->
+    <section class="slide" aria-label="The idea">
+      <p class="eyebrow">The idea</p>
+      <h2>Christmas is in danger, and Santa has to run for it</h2>
+      <div class="row" style="flex:1">
+        <div class="grow">
+          <ul class="big">
+            <li>Santa races through a snowy village to save Christmas.</li>
+            <li>Polar bears, blizzards and gift-snatching UFOs stand in his way.</li>
+            <li>Quick thinking matters more than quick fingers: <strong>pick the right shield</strong> at the right moment.</li>
+            <li>Short, replayable runs that are perfect for the holiday season.</li>
+          </ul>
+        </div>
+        <div class="runner" role="img" aria-label="Santa running"></div>
+      </div>
+      <div class="num">2</div>
+    </section>
+
+    <!-- 3. Core loop -->
+    <section class="slide" aria-label="Core loop">
+      <p class="eyebrow">How it plays</p>
+      <h2>A simple loop that's easy to learn and hard to master</h2>
+      <div class="flow">
+        <div class="step"><img src="assets/img/santa.webp" alt=""><strong>Run</strong><span>Santa runs on his own</span></div>
+        <div class="arrow">›</div>
+        <div class="step"><img src="assets/img/btn-jump.webp" alt=""><strong>Jump</strong><span>over obstacles</span></div>
+        <div class="arrow">›</div>
+        <div class="step"><img src="assets/img/btn-alien.webp" alt=""><strong>Shield</strong><span>match the danger</span></div>
+        <div class="arrow">›</div>
+        <div class="step"><img src="assets/img/gift1.webp" alt=""><strong>Collect</strong><span>9 gifts = 1 extra life</span></div>
+      </div>
+      <p class="muted" style="margin-top:40px">Distance is the score. Every run ends on the Game Center leaderboard.</p>
+      <div class="num">3</div>
+    </section>
+
+    <!-- 4. Threats -->
+    <section class="slide" aria-label="Threats and shields">
+      <p class="eyebrow">Threats and shields</p>
+      <h2>Three dangers, three shields</h2>
+      <div class="cards c3">
+        <div class="card"><img src="assets/img/cloud.webp" alt=""><h3>Blizzard clouds</h3><p>Use the <strong>snowflake</strong> shield</p><img src="assets/img/btn-rain.webp" alt="" style="height:90px;margin:18px auto 0"></div>
+        <div class="card"><img src="assets/img/bear.webp" alt=""><h3>Polar bears</h3><p>Use the <strong>paw</strong> shield</p><img src="assets/img/btn-dog.webp" alt="" style="height:90px;margin:18px auto 0"></div>
+        <div class="card"><img src="assets/img/ufo.webp" alt="" style="height:110px;margin-top:20px;margin-bottom:36px"><h3>Alien UFOs</h3><p>Use the <strong>alien</strong> shield</p><img src="assets/img/btn-alien.webp" alt="" style="height:90px;margin:18px auto 0"></div>
+      </div>
+      <div class="num">4</div>
+    </section>
+
+    <!-- 5. Screenshots -->
+    <section class="slide sky" aria-label="Screenshots">
+      <p class="eyebrow">In the game</p>
+      <h2>A cosy winter village</h2>
+      <div class="shots">
+        <img src="assets/img/screen-gameplay.jpg" alt="Gameplay screenshot">
+        <img src="assets/img/screen-menu.jpg" alt="Main menu screenshot">
+      </div>
+      <div class="num">5</div>
+    </section>
+
+    <!-- 6. Features -->
+    <section class="slide" aria-label="Features">
+      <p class="eyebrow">Features</p>
+      <h2>Built for quick, festive fun</h2>
+      <div class="cards c4">
+        <div class="card"><div class="stat">1-tap</div><p style="margin-top:14px">controls anyone can learn</p></div>
+        <div class="card"><div class="stat">5</div><p style="margin-top:14px">Game Center achievements, from 1,000 to 50,000 steps</p></div>
+        <div class="card"><div class="stat">Global</div><p style="margin-top:14px">distance leaderboard on Game Center</p></div>
+        <div class="card"><div class="stat">iOS 15+</div><p style="margin-top:14px">iPhone and iPad, landscape</p></div>
+      </div>
+      <div class="num">6</div>
+    </section>
+
+    <!-- 7. Business model -->
+    <section class="slide" aria-label="Business model">
+      <p class="eyebrow">Business model</p>
+      <h2>Free to play, with optional extras</h2>
+      <div class="cards c4">
+        <div class="card"><span class="pill">Ads</span><h3>AdMob</h3><p>Interstitial ads between runs</p></div>
+        <div class="card"><span class="pill">Consumable</span><h3>9 Lives</h3><p>Keep the current run going</p></div>
+        <div class="card"><span class="pill">Permanent</span><h3>+5 Lives</h3><p>Start every run with 5 extra lives</p></div>
+        <div class="card"><span class="pill">Permanent</span><h3>No Ads</h3><p>Removes all interstitial ads</p></div>
+      </div>
+      <p class="muted" style="margin-top:40px">Privacy first: Google's consent message (GDPR) in Europe, Apple's App Tracking Transparency prompt, and no accounts or personal data stored by us.</p>
+      <div class="num">7</div>
+    </section>
+
+    <!-- 8. Tech refresh -->
+    <section class="slide" aria-label="Rebuilt for 2026">
+      <p class="eyebrow">Under the hood</p>
+      <h2>Rebuilt for today's iPhones</h2>
+      <ul class="big">
+        <li><strong>Unity 6</strong> engine, iOS 15 minimum</li>
+        <li>Latest <strong>Google Mobile Ads</strong> SDK with Google's consent platform (UMP)</li>
+        <li><strong>Unity IAP 5</strong> on StoreKit, with restore purchases</li>
+        <li>Native <strong>GameKit</strong> for Game Center leaderboards and achievements</li>
+        <li>Apple's in-app review prompt and the native share sheet</li>
+      </ul>
+      <div class="num">8</div>
+    </section>
+
+    <!-- 9. Get it -->
+    <section class="slide sky" aria-label="Get the game">
+      <div class="row" style="flex:1">
+        <div class="grow">
+          <p class="eyebrow">Download</p>
+          <h1>Christmas needs you!</h1>
+          <p style="margin:24px 0 36px">Free on the App Store for iPhone and iPad.</p>
+          <a class="appstore" href="https://apps.apple.com/app/id1187196084">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+            <span><small>Download on the</small><strong>App Store</strong></span>
+          </a>
+          <p style="font-size:26px;margin-top:40px;opacity:.95">Support: tedrasoft@gmail.com</p>
+        </div>
+        <img src="assets/img/santa-jump.webp" alt="" style="width:420px">
+      </div>
+      <div class="num">9</div>
+    </section>
+  </div>
+</div>
+
+<div class="controls" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide">‹</button>
+  <span id="pos" aria-live="polite">1 / 9</span>
+  <button id="next" aria-label="Next slide">›</button>
+  <button id="fs" aria-label="Full screen" title="Full screen (F)">⤢</button>
+  <a href="index.html">Website</a>
+</div>
+
+<script>
+(function () {
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+  var i = 0, pos = document.getElementById('pos');
+  function fit() {
+    var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    deck.style.transform = 'scale(' + s + ')';
+  }
+  function go(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (el, k) { el.classList.toggle('active', k === i); el.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    pos.textContent = (i + 1) + ' / ' + slides.length;
+    if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.getElementById('prev').onclick = function () { go(i - 1); };
+  document.getElementById('next').onclick = function () { go(i + 1); };
+  document.getElementById('fs').onclick = function () {
+    var d = document.documentElement;
+    if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen(); else if (document.exitFullscreen) document.exitFullscreen();
+  };
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0) { e.preventDefault(); go(i + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].indexOf(e.key) >= 0) { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') document.getElementById('fs').click();
+  });
+  var x0 = null;
+  document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); x0 = null;
+  });
+  window.addEventListener('resize', fit); fit();
+  var h = parseInt(location.hash.slice(1), 10); go(isNaN(h) ? 0 : h - 1);
+})();
+</script>
+</body>
+</html>
