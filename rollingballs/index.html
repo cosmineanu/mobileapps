@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rolling Balls | Tilt puzzle game for iPhone and iPad</title>
+  <meta name="description" content="Tilt your iPhone or iPad and roll every golf ball into a hole. 300 levels, tilt or swipe controls, free on the App Store.">
+  <meta name="theme-color" content="#14240c">
+  <link rel="canonical" href="https://cosmineanu.github.io/mobileapps/rollingballs/">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-itunes-app" content="app-id=1281535406">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cosmineanu.github.io/mobileapps/rollingballs/">
+  <meta property="og:title" content="Rolling Balls">
+  <meta property="og:description" content="Tilt your iPhone or iPad and roll every golf ball into a hole. They all move at once.">
+  <meta property="og:image" content="https://cosmineanu.github.io/mobileapps/rollingballs/assets/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="index.html"><img src="assets/img/icon.webp" alt="" width="36" height="36">Rolling Balls</a>
+    <ul>
+      <li><a href="#play">How to play</a></li>
+      <li><a href="#screenshots">Screenshots</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section class="hero lawn">
+    <div class="wrap">
+      <div>
+        <h1><img src="assets/img/logo.webp" alt="Rolling Balls" width="1502" height="534"></h1>
+        <p class="lead">Tilt your iPhone or iPad and roll every golf ball into a hole. They all move at once.</p>
+        <a class="appstore" href="https://apps.apple.com/app/id1281535406" aria-label="Download Rolling Balls on the App Store">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+          <span><small>Download on the</small><strong>App Store</strong></span>
+        </a>
+        <p class="note">Free for iPhone and iPad</p>
+      </div>
+      <div class="phone"><img src="assets/img/screen-level.jpg" alt="A level in Rolling Balls: golf balls and holes on a lawn, seen from above" width="660" height="1435"></div>
+    </div>
+  </section>
+
+  <section class="try" id="play">
+    <div class="wrap">
+      <div>
+        <div class="board"><canvas tabindex="0" role="img" aria-label="A small playable level. Use the arrow keys, or move the pointer, to tilt the lawn."></canvas></div>
+        <div class="board-bar">
+          <p id="board-status" role="status">Get the two white balls in first.</p>
+          <button type="button" id="board-reset">Start again</button>
+        </div>
+      </div>
+      <div>
+        <h2>Try tilting the lawn</h2>
+        <p>Move your pointer over the board, or drag your finger on it. The balls roll towards that side. In the app, you tilt the device itself.</p>
+        <ul class="rules">
+          <li><span class="pair"><img src="assets/img/hole.webp" alt=""><img src="assets/img/ball-white.webp" alt=""></span><span>White balls go first. Any hole will do.</span></li>
+          <li><span class="pair"><img src="assets/img/hole-red.webp" alt=""><img src="assets/img/ball-red.webp" alt=""></span><span>A coloured ball goes in the hole of its own colour, if the level has one.</span></li>
+          <li><span class="pair"><img src="assets/img/hole-red.webp" alt=""><img src="assets/img/ball-blue.webp" alt=""></span><span>Wrong hole? The ball jumps back out and brings more white balls with it.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="screens lawn" id="screenshots">
+    <div class="wrap">
+      <h2>On the green</h2>
+      <p class="intro">Real screens from the iPhone game.</p>
+      <div class="shots">
+        <figure>
+          <div class="phone"><img src="assets/img/screen-easy.jpg" alt="The hint at the start of Easy level 7, over a lawn with yellow, red and plain holes" width="660" height="1435" loading="lazy"></div>
+          <figcaption>Short hints teach the rules</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="assets/img/screen-obstacles.jpg" alt="Hard level 33: balls behind white barriers that lead down to a hole" width="660" height="1435" loading="lazy"></div>
+          <figcaption>Barriers stand between the balls and the holes</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="assets/img/screen-hard.jpg" alt="Hard level 65: rows of white balls with red and yellow ones around three holes" width="660" height="1435" loading="lazy"></div>
+          <figcaption>This Hard level starts with 35 balls</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="assets/img/screen-win.jpg" alt="The win screen with three stars, time and best time" width="660" height="1435" loading="lazy"></div>
+          <figcaption>Play clean for three stars, then beat your time</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>300 levels, all open from the start</h2>
+      <p>Pick any level in any pack. There is no way to lose, only more balls to put away.</p>
+      <table class="packs">
+        <thead><tr><th scope="col">Pack</th><th scope="col">Levels</th><th scope="col">Balls at the start</th><th scope="col">What to expect</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Easy</th><td>100 levels</td><td>1 to 17 balls</td><td>Short hints, holes that stay put</td></tr>
+          <tr><th scope="row">Medium</th><td>100 levels</td><td>6 to 18 balls</td><td>Some holes start to move</td></tr>
+          <tr><th scope="row">Hard</th><td>100 levels</td><td>9 to 35 balls</td><td>Crowded lawns and moving holes</td></tr>
+        </tbody>
+      </table>
+      <div class="details">
+        <div><h3>Tilt or swipe</h3><p>Tilt is the default. If you would rather keep the device still, switch to swipe in Settings.</p></div>
+        <div><h3>Play in any position</h3><p>Calibrate once and the angle you hold the device at becomes level, on the sofa or in bed.</p></div>
+        <div><h3>Set your own pace</h3><p>Change the speed of the balls and of the moving holes, or allow coloured balls to go before the white ones.</p></div>
+        <div><h3>Free, with achievements</h3><p>The game is free and shows ads between levels. Finish a whole pack to unlock its Game Center achievement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="get">
+    <div class="wrap">
+      <img src="assets/img/icon.webp" alt="" width="512" height="512">
+      <div><h2>Get the balls rolling</h2><p>Free on iPhone and iPad, with iOS or iPadOS 15 or later.</p></div>
+      <a class="appstore" href="https://apps.apple.com/app/id1281535406" aria-label="Download Rolling Balls on the App Store">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.27z"/></svg>
+          <span><small>Download on the</small><strong>App Store</strong></span>
+        </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span data-year>2026</span> Dragos Cosmineanu. All rights reserved.</p>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://apps.apple.com/app/id1281535406">App Store</a>
+    </nav>
+    <p class="tm">Apple, the Apple logo, iPhone, iPad, App Store and Game Center are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+  </div>
+</footer>
+<script src="js/main.js" defer></script>
+</body>
+</html>
