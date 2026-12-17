@@ -1,0 +1,3 @@
+Upload the CONTENTS of this folder to mobileapps/kickit/ on cosmineanu.github.io.
+privacy.html is the Privacy Policy URL (the game opens it too), support.html the Support URL.
+The pages describe version 1.3.
