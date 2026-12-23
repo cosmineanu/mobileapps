@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acertijos — ¿Sabes la respuesta?</title>
+    <meta name="description" content="¿Crees que puedes resolver este acertijo? Descarga Acertijos gratis en iPhone, iPad y Android y pon a prueba tu mente.">
+    <meta name="theme-color" content="#FFF1EE">
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:title" content="¿Sabes la respuesta a este acertijo?">
+    <meta property="og:description" content="Te retan en Acertijos. Juega gratis en iPhone, iPad y Android — más de 150 acertijos y adivinanzas en español.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://cosmineanu.github.io/mobileapps/acertijos/app-icon.png">
+    <meta property="og:url" content="https://cosmineanu.github.io/mobileapps/acertijos/go.html">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="¿Sabes la respuesta a este acertijo?">
+    <meta name="twitter:description" content="Descarga Acertijos gratis en iOS y Android.">
+    <meta name="twitter:image" content="https://cosmineanu.github.io/mobileapps/acertijos/app-icon.png">
+
+    <style>
+        :root {
+            --bg-center: #fffdf9;
+            --bg-mid: #fff1ee;
+            --bg-edge: #fce2de;
+            --card-bg: #ffffff;
+            --card-border: #f2d2ce;
+            --ruby: #d93040;
+            --ruby-dark: #b42230;
+            --gold: #f6c343;
+            --gold-dark: #b45309;
+            --gold-soft: #fff8e1;
+            --emerald: #1f9d55;
+            --ink: #2d0a0f;
+            --ink-muted: #7a4248;
+            --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-family);
+            background: radial-gradient(circle at 50% 15%, var(--bg-center) 0%, var(--bg-mid) 52%, var(--bg-edge) 100%);
+            color: var(--ink);
+            padding: 1.5rem;
+        }
+        .card {
+            max-width: 460px;
+            width: 100%;
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 28px;
+            padding: 2.25rem 2rem;
+            text-align: center;
+            box-shadow: 0 18px 46px rgba(45, 10, 15, 0.12);
+        }
+        .icon {
+            width: 92px;
+            height: 92px;
+            border-radius: 22px;
+            border: 2px solid var(--gold);
+            box-shadow: 0 10px 24px rgba(217, 48, 64, 0.16);
+            margin-bottom: 1.15rem;
+        }
+        .level-pill {
+            display: inline-block;
+            background: var(--ruby);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            padding: 0.36rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 0.85rem;
+        }
+        h1 {
+            font-size: 1.85rem;
+            font-weight: 900;
+            color: var(--ink);
+            letter-spacing: 0.04em;
+            margin-bottom: 0.55rem;
+        }
+        p {
+            color: var(--ink-muted);
+            font-size: 1rem;
+            line-height: 1.55;
+            margin-bottom: 1.5rem;
+        }
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.92rem 1.25rem;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.98rem;
+            text-decoration: none;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+        .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+        .btn-ios {
+            background: var(--gold);
+            color: var(--ink);
+            box-shadow: 0 4px 14px rgba(246, 195, 67, 0.35);
+        }
+        .btn-android {
+            background: var(--emerald);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(31, 157, 85, 0.28);
+        }
+        .redirect-note {
+            margin-top: 1.15rem;
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+            min-height: 1.2em;
+        }
+        .footer {
+            margin-top: 1.35rem;
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+        }
+        .footer a { color: var(--ruby); font-weight: 700; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <img src="app-icon.png" alt="Acertijos" class="icon">
+        <div><span id="levelBadge" class="level-pill" style="display:none;"></span></div>
+        <h1>Acertijos</h1>
+        <p id="subtitle">¿Crees que sabes la respuesta? Pon a prueba tu ingenio gratis en iPhone, iPad y Android.</p>
+
+        <div class="buttons">
+            <a id="iosBtn" class="btn btn-ios" href="https://apps.apple.com/app/apple-store/id1272608375?pt=109999801&ct=from_android&mt=8">
+                Descargar en App Store (iOS)
+            </a>
+            <a id="androidBtn" class="btn btn-android" href="https://play.google.com/store/apps/details?id=com.dragos.acertijos&referrer=utm_source%3Dapp_share%26utm_medium%3Dviral%26utm_campaign%3Driddle_share">
+                Disponible en Google Play (Android)
+            </a>
+        </div>
+
+        <div id="redirectNote" class="redirect-note"></div>
+        <div class="footer">
+            <a href="index.html">Ver más sobre Acertijos</a>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var ctRaw = params.get("ct") || params.get("src");
+            var ct = (ctRaw && /^[a-zA-Z0-9_-]{1,40}$/.test(ctRaw)) ? ctRaw : "app_share";
+
+            // Dynamic campaign attribution for BOTH Apple App Store & Google Play
+            var IOS_URL = "https://apps.apple.com/app/apple-store/id1272608375?pt=109999801&ct=" +
+                encodeURIComponent(ct) + "&mt=8";
+            var playReferrer = "utm_source=" + encodeURIComponent(ct) +
+                "&utm_medium=viral&utm_campaign=riddle_share";
+            var ANDROID_URL = "https://play.google.com/store/apps/details?id=com.dragos.acertijos&referrer=" +
+                encodeURIComponent(playReferrer);
+
+            document.getElementById("iosBtn").href = IOS_URL;
+            document.getElementById("androidBtn").href = ANDROID_URL;
+
+            var lvl = params.get("lvl");
+            if (lvl && /^\d+$/.test(lvl)) {
+                var badge = document.getElementById("levelBadge");
+                badge.textContent = "NIVEL #" + lvl + " · RETO";
+                badge.style.display = "inline-block";
+                document.getElementById("subtitle").textContent =
+                    "¡Te han retado a resolver el Nivel #" + lvl + "! Abre Acertijos gratis para jugar.";
+                document.title = "Acertijos — Reto del Nivel #" + lvl;
+            }
+
+            var ua = navigator.userAgent || navigator.vendor || window.opera || "";
+            var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+            var isAndroid = /android/i.test(ua);
+            var note = document.getElementById("redirectNote");
+
+            if (isIOS) {
+                note.textContent = "Abriendo App Store...";
+                setTimeout(function () { window.location.replace(IOS_URL); }, 600);
+            } else if (isAndroid) {
+                note.textContent = "Abriendo Google Play...";
+                setTimeout(function () { window.location.replace(ANDROID_URL); }, 600);
+            }
+        })();
+    </script>
+</body>
+</html>
