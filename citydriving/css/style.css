@@ -38,6 +38,7 @@ p { margin: 0 0 16px; }
 /* Buttons */
 .appstore { display: inline-flex; align-items: center; gap: 12px; background: #000; color: #fff; text-decoration: none; padding: 10px 20px 10px 16px; border-radius: 12px; border: 1px solid #a6a6a6; white-space: nowrap; }
 .appstore:hover { background: #222; }
+.stores { display: flex; flex-wrap: wrap; gap: 12px; }
 .appstore svg { width: 28px; height: 28px; fill: #fff; flex: none; }
 .appstore small { display: block; font-size: 11px; line-height: 1.2; }
 .appstore strong { display: block; font: 600 21px/1.1 -apple-system, "Helvetica Neue", Arial, sans-serif; }
@@ -117,7 +118,7 @@ details.faq div { padding: 0 40px 4px 0; }
   .hero .phone { max-height: 420px; }
   .shots { grid-template-columns: repeat(4, 210px); overflow-x: auto; gap: 18px; padding-bottom: 10px; }
   .get .wrap { grid-template-columns: auto 1fr; }
-  .get .appstore { grid-column: 1 / -1; justify-self: start; }
+  .get .stores { grid-column: 1 / -1; justify-self: start; }
 }
 @media (max-width: 600px) {
   .site-header { position: static; }
