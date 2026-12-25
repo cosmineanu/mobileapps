@@ -140,3 +140,5 @@ details.faq div { padding: 0 40px 4px 0; }
 @font-face { font-family: "Fredoka"; src: url("../fonts/Fredoka-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
 h1, h2, h3 { font-family: "Fredoka", var(--text); font-style: normal; font-weight: 600; }
 .hero h1 img { max-width: 560px; }
+
+.stores { display: flex; flex-wrap: wrap; gap: 12px; }
