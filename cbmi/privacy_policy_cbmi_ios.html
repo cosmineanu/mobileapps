@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Child BMI Calculator — Privacy Policy</title>
+  <title>Child BMI &amp; Growth Charts — Privacy Policy</title>
   <style>
     :root {
       --bg: #faf8ff;
@@ -111,6 +111,13 @@
       margin-bottom: 12px;
     }
 
+    h3 {
+      font-size: 1.05rem;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 18px 0 8px;
+    }
+
     ul {
       margin: 0 0 16px 22px;
     }
@@ -167,47 +174,72 @@
 </head>
 <body>
   <main class="container">
-    <h1>Child BMI Calculator — Privacy Policy</h1>
-    <p class="updated">Last updated: December 1, 2026</p>
+    <p style="margin-bottom: 12px; font-size: 0.9rem;"><a href="https://cosmineanu.github.io/mobileapps/cbmi/">← Child BMI &amp; Growth Charts</a></p>
+    <h1>Child BMI &amp; Growth Charts — Privacy Policy</h1>
+    <p class="updated">Last updated: December 28, 2026 &nbsp;•&nbsp; iOS Bundle: <code>com.movinapp.cbmi</code></p>
 
     <p>
-      This Privacy Policy describes how <strong>Child BMI Calculator</strong> ("we", "our", or "the Application")
-      handles information on mobile devices running iOS and Android. The Application is listed on the Apple App Store at
+      This Privacy Policy describes how <strong>Child BMI &amp; Growth Charts</strong> (listed on the Apple App Store as <em>Child BMI Calculator</em>; iOS bundle <code>com.movinapp.cbmi</code>, "we", "our", or "the Application")
+      handles information on mobile devices running iOS and Android. The iOS Application is listed on the Apple App Store at
       <a href="https://apps.apple.com/us/app/child-bmi-calculator-body-mass-indicator-for-children/id859220161" target="_blank" rel="noopener noreferrer">
         https://apps.apple.com/us/app/child-bmi-calculator-body-mass-indicator-for-children/id859220161
       </a>.
     </p>
 
     <div class="callout">
-      <strong>🔒 Key Privacy Commitment:</strong> Your family's health and personal data stays 100% private and on your device.
-      Child BMI Calculator does NOT collect, upload, store, or share child profiles, dates of birth, height, weight, or calculated BMI values on any cloud server or remote database.
+      <strong>🔒 Key Privacy Commitment:</strong> Your child's measurements stay on your device unless you choose to share them.
+      Child BMI &amp; Growth Charts does NOT operate cloud servers, user accounts, or remote databases, and never uploads child profiles, dates of birth, height, weight, head circumference, or calculated percentiles without your explicit action.
     </div>
 
     <hr />
 
     <section>
-      <h2>1. Local Data Storage &amp; Privacy</h2>
+      <h2>1. Local Data Storage &amp; Optional User-Initiated Sharing</h2>
       <p>
         All anthropometric and child growth information entered in the Application is stored <strong>locally on your device</strong>
-        using secure local operating system storage (such as <code>NSUserDefaults</code> on iOS and <code>SharedPreferences</code> on Android):
+        using standard operating system local storage (<code>NSUserDefaults</code> on iOS and <code>SharedPreferences</code> on Android):
       </p>
       <ul>
         <li><strong>Child Profiles:</strong> Child name or alias, biological sex, and date of birth.</li>
-        <li><strong>Measurement History:</strong> Dates of measurement, height, weight, calculated Body Mass Index (BMI), Z-scores, percentiles based on CDC 2000 LMS / CDC 2022 Extended BMI-for-Age standards, and weight category classifications.</li>
-        <li><strong>Application Preferences:</strong> Selected language (English, Spanish, German, French, Italian) and preferred unit system (Metric or Imperial).</li>
+        <li><strong>Measurement History:</strong> Dates of measurement, height/length (including optional measurement position), weight, optional head circumference, and live-computed Body Mass Index (BMI), Height/Length-for-Age, Weight-for-Age, Head Circumference-for-Age, and Weight-for-Length/Height percentiles and Z-scores based on WHO 2006 (0–5 years), WHO 2007 (5–19 years), CDC 2000 LMS, and CDC 2022 Extended BMI-for-Age reference tables.</li>
+        <li><strong>Application Preferences &amp; Purchases:</strong> Selected language (English, Spanish, German, French, Italian, Romanian), preferred unit system (Metric or Imperial), preferred growth reference standard (US, WHO, or CDC), dismissed tip flags, and locally cached in-app purchase entitlement status.</li>
+      </ul>
+      <p><strong>Guest Mode:</strong> Measurements entered without creating a profile are processed purely in memory and are not persisted between app launches.</p>
+
+      <h3>Optional User-Initiated Exports &amp; Backups</h3>
+      <p>
+        You may optionally choose to export or share your child's records using your device's native share sheet or file system:
+      </p>
+      <ul>
+        <li><strong>Backup &amp; Restore (JSON / CSV):</strong> Export an unencrypted JSON backup or CSV spreadsheet to your device, iCloud Drive, or another destination you select, or import a backup file you choose.</li>
+        <li><strong>Pediatrician PDF Reports &amp; Text Summaries:</strong> Generate print-friendly PDF growth reports (with an optional toggle to hide your child's name) or shareable text summaries to print or send to a caregiver or healthcare provider.</li>
       </ul>
       <p>
-        None of this personal data is transmitted over the internet to our servers. We do not require user account registration, passwords, or logins.
+        We never receive copies of exported files, backups, or PDF reports; they are handled directly by your operating system and the app or recipient you choose.
       </p>
     </section>
 
     <hr />
 
     <section>
-      <h2>2. Information Collected by Third-Party Services</h2>
+      <h2>2. In-App Purchases</h2>
       <p>
-        To support ongoing development and maintain the free availability of the Application, we integrate third-party advertising frameworks
-        provided by <strong>Google Mobile Ads (Google AdMob)</strong> and the <strong>Google User Messaging Platform (UMP) SDK</strong>.
+        The Application offers optional one-time in-app purchases — <strong>Remove Ads</strong> (<code>com.movinapp.cbmi.noads</code> on iOS; <code>com.dragos.cbmi.noads</code> on Android) and <strong>Child BMI Plus</strong> (<code>com.movinapp.cbmi.plus</code> on iOS; <code>com.dragos.cbmi.plus</code> on Android; includes ad removal, unlimited profiles, sibling comparison, and unlimited vector PDF reports) —
+        processed securely by <strong>Apple App Store (StoreKit 2)</strong> on iOS and <strong>Google Play Billing</strong> on Android.
+      </p>
+      <ul>
+        <li>We do not collect, see, or store your payment card details or billing address.</li>
+        <li>Purchase transactions and restore checks are handled directly by Apple or Google in accordance with their respective privacy policies.</li>
+      </ul>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>3. Information Collected by Third-Party Advertising Services</h2>
+      <p>
+        In the free version of the Application (when ads have not been removed via <strong>Remove Ads</strong> or <strong>Child BMI Plus</strong>),
+        we integrate <strong>Google Mobile Ads (Google AdMob)</strong> — supporting banner, interstitial, and optional rewarded video ads (such as watching a short video to export a single PDF report) — and the <strong>Google User Messaging Platform (UMP) SDK</strong>.
         These services may automatically process certain technical data from your device:
       </p>
       <ul>
@@ -225,14 +257,14 @@
     <hr />
 
     <section>
-      <h2>3. Apple App Tracking Transparency (ATT) &amp; Privacy Choices</h2>
+      <h2>4. Apple App Tracking Transparency (ATT) &amp; Privacy Choices</h2>
       <p>
         In compliance with Apple's iOS privacy guidelines, the Application requests user permission via Apple's
         <strong>AppTrackingTransparency (ATT)</strong> framework before serving personalized advertisements:
       </p>
       <ul>
         <li>If you grant tracking permission, Google AdMob may serve advertisements tailored to your interests using device identifiers.</li>
-        <li>If you deny tracking permission, AdMob will only serve non-personalized advertisements based on context (such as app context).</li>
+        <li>If you deny tracking permission, AdMob will only serve non-personalized advertisements based on context.</li>
         <li>You can change your tracking permission at any time on iOS via <strong>Settings &gt; Privacy &amp; Security &gt; Tracking &gt; Child BMI Calculator</strong>.</li>
       </ul>
       <p>
@@ -243,7 +275,7 @@
     <hr />
 
     <section>
-      <h2>4. Apple App Privacy Details (App Store Label Summary)</h2>
+      <h2>5. Apple App Privacy Details (App Store Label Summary)</h2>
       <p>The table below summarizes our data practices according to Apple's App Store Privacy Details standard:</p>
       <div class="table-wrap">
         <table>
@@ -258,19 +290,19 @@
           <tbody>
             <tr>
               <td><strong>Child Health / Growth Data</strong></td>
-              <td>No (Local device storage only)</td>
+              <td>No (Local device storage only; exported only if you choose)</td>
               <td>No</td>
-              <td>App Functionality (BMI &amp; Curve calculation)</td>
+              <td>App Functionality (BMI, Height &amp; Weight calculation)</td>
             </tr>
             <tr>
               <td><strong>Identifiers (IDFA / IDFV)</strong></td>
-              <td>Yes (AdMob SDK)</td>
+              <td>Yes (AdMob SDK, free tier only)</td>
               <td>No</td>
               <td>Third-Party Advertising / Analytics</td>
             </tr>
             <tr>
               <td><strong>Usage Data (Ad Taps / Impressions)</strong></td>
-              <td>Yes (AdMob SDK)</td>
+              <td>Yes (AdMob SDK, free tier only)</td>
               <td>No</td>
               <td>Third-Party Advertising / Analytics</td>
             </tr>
@@ -280,6 +312,12 @@
               <td>No</td>
               <td>App Performance &amp; Fraud Prevention</td>
             </tr>
+            <tr>
+              <td><strong>Purchase History</strong></td>
+              <td>Handled by Apple / Google Play</td>
+              <td>Managed by Platform</td>
+              <td>Unlocking In-App Purchases &amp; Restore</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -288,26 +326,26 @@
     <hr />
 
     <section>
-      <h2>5. Children's Privacy</h2>
+      <h2>6. Children's Privacy</h2>
       <p>
         The Application is designed for use by parents, legal guardians, caregivers, pediatricians, and health professionals
-        to track and assess child growth patterns against clinical pediatric reference tables (ages 2 through 20 years).
+        to track and assess child growth patterns against clinical pediatric reference tables (ages 0 through 20 years).
       </p>
       <p>
         We do not knowingly solicit or collect personal identification information directly from children under 13.
-        All child records entered in the app remain strictly stored on the device under the control of the device owner.
+        All child records entered in the app remain stored on the device under the control of the device owner unless explicitly exported by the user.
       </p>
     </section>
 
     <hr />
 
     <section>
-      <h2>6. Data Retention &amp; Data Deletion Rights</h2>
+      <h2>7. Data Retention &amp; Data Deletion Rights</h2>
       <p>
-        Because your growth records and child profiles are stored exclusively on your device, you retain full control over data retention and deletion at all times:
+        Because your growth records and child profiles are stored locally on your device, you retain full control over data retention and deletion at all times:
       </p>
       <ul>
-        <li><strong>Deleting Individual Records or Profiles:</strong> You can delete any measurement entry or child profile directly within the app using the in-app delete buttons on the Profile or History screens.</li>
+        <li><strong>Deleting Individual Records or Profiles:</strong> You can delete any measurement entry or child profile directly within the app using the in-app delete buttons on the Profile or History screens (with an option to export a backup first).</li>
         <li><strong>Deleting All Data:</strong> To permanently delete all stored app data, you can clear the Application's storage via device settings or uninstall the Application from your device.</li>
       </ul>
     </section>
@@ -315,7 +353,17 @@
     <hr />
 
     <section>
-      <h2>7. Changes to This Privacy Policy</h2>
+      <h2>8. Medical Disclaimer</h2>
+      <p>
+        Child BMI &amp; Growth Charts is not a medical device and does not diagnose, treat, cure, or prevent any medical condition.
+        It is for information only. Always consult a doctor or other healthcare professional for medical advice, diagnosis, or treatment.
+      </p>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>9. Changes to This Privacy Policy</h2>
       <p>
         We may update this Privacy Policy from time to time to reflect changes in legal requirements or application features.
         Any updates will be published on this page with a revised "Last updated" date.
@@ -325,10 +373,11 @@
     <hr />
 
     <section>
-      <h2>8. Contact Us</h2>
+      <h2>10. Contact Us</h2>
       <p>If you have any questions or feedback regarding this Privacy Policy or data privacy practices, please contact us at:</p>
       <ul>
         <li><strong>Email:</strong> <a href="mailto:tedrasoft@gmail.com">tedrasoft@gmail.com</a></li>
+        <li><strong>App Website:</strong> <a href="https://cosmineanu.github.io/mobileapps/cbmi/">https://cosmineanu.github.io/mobileapps/cbmi/</a></li>
       </ul>
     </section>
   </main>

@@ -3,11 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Child BMI Calculator — Pediatric Growth &amp; Percentile Tracker</title>
+  <title>Child BMI &amp; Growth Charts — Height, Weight &amp; BMI Percentiles (0–20)</title>
   <meta
     name="description"
-    content="Track pediatric BMI-for-age percentiles, Z-scores, healthy weight ranges, and interactive growth curves for children and teens aged 2 to 20 years."
+    content="Height, weight, head circumference &amp; BMI percentile calculator for kids from birth to age 20, with interactive growth charts and private on-device history."
   />
+  <meta property="og:title" content="Child BMI &amp; Growth Charts" />
+  <meta
+    property="og:description"
+    content="Height, weight &amp; BMI percentile calculator for kids 0–20, with clear growth charts. Private, on-device, 6 languages."
+  />
+  <meta property="og:image" content="assets/feature-graphic.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="assets/app-icon.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -15,16 +23,16 @@
   <header class="site-header">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <img src="assets/app-icon.png" alt="Child BMI Calculator Icon" class="brand-icon" />
+        <img src="assets/app-icon.png" alt="Child BMI &amp; Growth Charts Icon" class="brand-icon" />
         <div class="brand-text">
-          <span class="brand-name">Child BMI Calculator</span>
-          <span class="brand-sub">Pediatric Growth • Ages 2–20</span>
+          <span class="brand-name">Child BMI &amp; Growth Charts</span>
+          <span class="brand-sub">iOS &amp; Android • Ages 0–20</span>
         </div>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#features">Features</a>
-        <a href="#showcase">Overview</a>
+        <a href="#plans">Free &amp; Plus</a>
         <a href="#screenshots">Screenshots</a>
         <a href="#privacy">Privacy</a>
       </nav>
@@ -47,13 +55,13 @@
         <div class="hero-copy">
           <div class="pill-badge">
             <span class="dot"></span>
-            Pediatric Growth Tracker • 24–240 Months
+            Birth to Age 20 • iOS &amp; Android
           </div>
-          <h1>Clinical Clarity for <span>Growing Kids</span></h1>
+          <h1>See your child's growth <span>clearly</span></h1>
           <p class="hero-lead">
-            Calculate accurate BMI-for-age percentiles, Z-scores, and healthy weight ranges
-            for children and teens aged 2 to 20 years — paired with interactive growth curves
-            and private on-device visit history.
+            Calculate accurate BMI, height/length, weight, head circumference, and weight-for-length
+            percentiles from birth to age 20 — paired with clear interactive growth charts and
+            private on-device measurement history.
           </p>
 
           <div class="hero-actions">
@@ -65,13 +73,15 @@
             >
               Download on the App Store
             </a>
-            <a href="#screenshots" class="btn btn-ghost">Explore Screenshots</a>
+            <span class="btn btn-ghost btn-static" aria-label="Google Play coming soon">
+              Google Play • Coming Soon
+            </span>
           </div>
 
           <div class="trust-strip">
-            <div class="trust-item"><strong>2–20 yrs</strong><span>Exact Month Precision</span></div>
-            <div class="trust-item"><strong>100% Local</strong><span>No Cloud Uploads</span></div>
-            <div class="trust-item"><strong>5 Languages</strong><span>EN · ES · DE · FR · IT</span></div>
+            <div class="trust-item"><strong>0–20 yrs</strong><span>BMI · Height · Weight · Head</span></div>
+            <div class="trust-item"><strong>On-Device</strong><span>No Account Required</span></div>
+            <div class="trust-item"><strong>6 Languages</strong><span>EN · ES · DE · FR · IT · RO</span></div>
           </div>
         </div>
 
@@ -79,7 +89,7 @@
           <div class="hero-banner-card">
             <img
               src="assets/product-header.png"
-              alt="Child BMI Calculator header showcasing pediatric BMI assessment and growth curves on iPhone"
+              alt="Child BMI &amp; Growth Charts showcasing percentile results, growth curves, and measurement history"
               class="hero-banner-img"
             />
           </div>
@@ -87,206 +97,284 @@
       </div>
     </section>
 
-    <!-- Features Section -->
+    <!-- Free-First Features Section -->
     <section id="features" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">Built for Parents &amp; Clinicians</span>
-          <h2>Everything needed for pediatric BMI assessment</h2>
+          <span class="eyebrow">Built for Parents &amp; Pediatric Care</span>
+          <h2>Start free — answer &ldquo;is my child growing normally?&rdquo;</h2>
           <p>
-            Unlike adult BMI, pediatric assessment depends on exact age in months and biological sex.
-            Every calculation updates instantaneously as you enter measurements.
+            Unlike adult BMI, pediatric assessment depends on exact age and biological sex.
+            Every percentile, Z-score, and chart updates instantly as you enter measurements.
           </p>
         </div>
 
         <div class="features-grid">
           <article class="feature-card">
             <div class="feature-icon sky">📊</div>
-            <h3>Percentiles &amp; Z-Scores</h3>
+            <h3>BMI, Height, Weight &amp; Head</h3>
             <p>
-              Computes exact BMI-for-age percentiles, standard deviation Z-scores, and healthy
-              weight target ranges for height using LMS reference modeling.
+              Computes exact BMI-for-age, height/length-for-age, weight-for-age, head circumference,
+              and weight-for-length/height percentiles and Z-scores using full-resolution reference tables.
             </p>
           </article>
 
           <article class="feature-card">
             <div class="feature-icon emerald">📈</div>
-            <h3>Interactive Growth Curves</h3>
+            <h3>Interactive Growth Charts</h3>
             <p>
-              Explore shaded healthy weight zones and percentile reference lines with age-cohort
-              zoom presets (Toddler, School Age, Teen) and a live age-slice scrubber.
+              Standard-deviation curves (−3 to +3 SD) and clinical percentile bands with adaptive
+              Y-axis zoom, stage presets (0–2y, 2–5y, 5–12y, 12–20y), All Measurements view, and fullscreen expand.
             </p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon indigo">⏱</div>
-            <h3>Longitudinal Visit History</h3>
+            <div class="feature-icon teal">👶</div>
+            <h3>Birth to Age 20 Coverage</h3>
             <p>
-              Log measurements by visit date, review percentile changes over time, and toggle
-              historical records directly onto the growth curve chart.
+              Track infants under 2 neutrally with recumbent length adjustment (±0.7 cm), partial
+              measurements (weight-only, height-only, or head-only), and smooth transitions into school-age and teen charts.
             </p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon amber">👤</div>
-            <h3>Child Profile &amp; Guest Mode</h3>
+            <div class="feature-icon slate">⏱</div>
+            <h3>Private History &amp; Guest Mode</h3>
             <p>
-              Save a child's profile for automatic exact age calculation at every visit, or run
-              quick one-off assessments in Guest Mode without storing data.
+              Log measurements chronologically on your device with no account or cloud server.
+              Guest Mode runs quick checks purely in memory without saving anything between launches.
             </p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon teal">🛡</div>
-            <h3>100% On-Device Privacy</h3>
+            <div class="feature-icon indigo">💾</div>
+            <h3>Free JSON &amp; CSV Backup</h3>
             <p>
-              All child profiles, dates of birth, and measurements stay strictly on your device.
-              No accounts, logins, or cloud transmission of health records.
+              Export or import versioned JSON backups and CSV spreadsheets anytime to keep your own
+              copies or move records between devices — completely free.
             </p>
           </article>
 
           <article class="feature-card">
-            <div class="feature-icon slate">🌐</div>
-            <h3>Metric, Imperial &amp; 5 Languages</h3>
+            <div class="feature-icon amber">🌐</div>
+            <h3>Metric, Imperial &amp; 6 Languages</h3>
             <p>
-              Switch effortlessly between <code>cm/kg</code> and <code>in/lb</code>, and switch
-              instantly across English, Spanish, German, French, and Italian.
+              Switch seamlessly between <code>cm/kg</code> and <code>in/lb</code>, and switch
+              instantly across English, Spanish, German, French, Italian, and Romanian.
             </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free vs Optional Upgrades -->
+    <section id="plans" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Transparent &amp; Optional</span>
+          <h2>Everything essential is free — upgrade only if you need more</h2>
+          <p>
+            One-time purchases only — no subscriptions. Prices vary by country and are shown in the app store.
+          </p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card">
+            <div class="plan-tag free">Free</div>
+            <h3>Core Growth Tracking</h3>
+            <p class="plan-desc">All core tools for tracking one child, funded by light ads.</p>
+            <ul class="check-list">
+              <li>Ages 0–20 BMI, height/length, weight, head &amp; weight-for-length</li>
+              <li>Interactive growth curves &amp; full measurement history</li>
+              <li>1 child profile + unlimited Guest Mode checks</li>
+              <li>JSON / CSV backup &amp; restore anytime</li>
+              <li>Single PDF report via a short rewarded video</li>
+            </ul>
+          </article>
+
+          <article class="plan-card">
+            <div class="plan-tag neutral">Optional One-Time</div>
+            <h3>Remove Ads</h3>
+            <p class="plan-desc">A clean, distraction-free experience for single-child tracking.</p>
+            <ul class="check-list">
+              <li>Everything in Free</li>
+              <li>Permanently removes banner, interstitial &amp; rewarded ad prompts</li>
+              <li>One-time purchase linked to your store account</li>
+            </ul>
+          </article>
+
+          <article class="plan-card plan-card-plus">
+            <div class="plan-tag plus">★ Plus • One-Time</div>
+            <h3>Child BMI Plus</h3>
+            <p class="plan-desc">Built for families with multiple children and sharing with doctors.</p>
+            <ul class="check-list">
+              <li>Includes Remove Ads permanently</li>
+              <li>Unlimited child profiles</li>
+              <li>Side-by-side sibling comparison charts &amp; comparison PDF</li>
+              <li>Unlimited vector PDF reports (A4 / US Letter, Color / B&amp;W, hide name)</li>
+            </ul>
           </article>
         </div>
       </div>
     </section>
 
     <!-- Multi-Device Showcase Section -->
-    <section id="showcase" class="section section-alt">
+    <section id="showcase" class="section">
       <div class="container showcase-grid">
         <div class="showcase-media">
           <img
             src="assets/search-showcase.png"
-            alt="Child BMI Calculator running on iPad Pro and iPhone"
+            alt="Child BMI &amp; Growth Charts multi-language overview with growth curves and percentile results"
             class="showcase-img"
             loading="lazy"
           />
         </div>
         <div class="showcase-copy">
-          <span class="eyebrow">iPhone &amp; iPad Adaptive Design</span>
-          <h2>From single-visit checks to multi-year growth trends</h2>
+          <span class="eyebrow">Phones &amp; Tablets</span>
+          <h2>Clear on every screen, from quick checks to multi-year trends</h2>
           <p>
-            Designed for clarity on both pocket-sized phones and widescreen iPads. Two-pane
-            layouts on tablets keep measurements and clinical interpretation side by side, while
-            fullscreen landscape charts let you inspect exact percentile cutoffs at any age.
+            Neutral, non-diagnostic styling keeps height, weight, head circumference, and under-2 BMI
+            calm and easy to read. Two-pane tablet layouts and fullscreen landscape charts make
+            reviewing long trajectories effortless.
           </p>
           <ul class="check-list">
-            <li>Color-coded percentile spectrum bar (Underweight, Healthy, Overweight, Obesity)</li>
-            <li>Extended BMI modeling above the 95th percentile including 120% P95 threshold</li>
-            <li>Shareable clinical text summary for caregivers and pediatric visits</li>
+            <li>32 full-resolution reference tables bundled offline inside the app</li>
+            <li>Extended BMI modeling above the 95th percentile including 120% P95</li>
+            <li>Exact decimal percentiles shown consistently across cards, history, charts, and PDFs</li>
+            <li>Clean, print-ready vector PDF reports with wrapped disclaimers and round axis steps</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- Screenshots Gallery -->
-    <section id="screenshots" class="section">
+    <section id="screenshots" class="section section-alt">
       <div class="container">
         <div class="section-head section-head-row">
           <div>
             <span class="eyebrow">App Screenshots</span>
             <h2>See every screen in action</h2>
+            <p>Real captures from the app with Plus screens clearly labeled outside the screen image.</p>
           </div>
 
-          <div class="device-tabs" role="tablist" aria-label="Screenshot device filter">
+          <div class="device-tabs" role="tablist" aria-label="Screenshot layout filter">
             <button
               type="button"
               class="tab-btn active"
-              data-device="iphone"
+              data-device="phone"
               role="tab"
               aria-selected="true"
             >
-              iPhone
+              Phone (7)
             </button>
             <button
               type="button"
               class="tab-btn"
-              data-device="ipad"
+              data-device="tablet"
               role="tab"
               aria-selected="false"
             >
-              iPad Pro 13&quot;
+              Tablet Landscape (4)
             </button>
           </div>
         </div>
 
-        <!-- iPhone Gallery -->
-        <div class="gallery-panel active" id="panel-iphone" role="tabpanel">
-          <div class="gallery-grid iphone-grid">
-            <figure class="shot-card" data-caption="Clinical Assessment — Instant BMI, Z-score, percentile spectrum &amp; healthy weight range">
-              <img src="assets/iphone-assessment.png" alt="iPhone Clinical Assessment screen" loading="lazy" />
+        <!-- Phone Gallery (7 exact sequence) -->
+        <div class="gallery-panel active" id="panel-phone" role="tabpanel">
+          <div class="gallery-grid phone-grid">
+            <figure class="shot-card" data-caption="1. See your child's percentile in seconds — BMI 16.9, 53.8% Healthy Weight (Free)">
+              <img src="assets/screen-01-result.png" alt="Result with percentile — See your child's percentile in seconds" loading="lazy" />
               <figcaption>
-                <strong>Clinical Assessment</strong>
-                <span>Percentile gauge &amp; healthy weight target</span>
+                <strong>See your child's percentile in seconds</strong>
+                <span>Result &amp; percentile gauge</span>
               </figcaption>
             </figure>
 
-            <figure class="shot-card" data-caption="Growth Curves — Interactive vector curves with cohort presets &amp; age-slice inspector">
-              <img src="assets/iphone-curves.png" alt="iPhone Growth Curves screen" loading="lazy" />
+            <figure class="shot-card" data-caption="2. Follow growth over time — 8 measurements plotted across childhood (Free)">
+              <img src="assets/screen-02-chart.png" alt="Growth chart with 8 measurements — Follow growth over time" loading="lazy" />
               <figcaption>
-                <strong>Growth Curves</strong>
-                <span>Interactive curves &amp; age-slice scrubber</span>
+                <strong>Follow growth over time</strong>
+                <span>8 measurements plotted on BMI chart</span>
               </figcaption>
             </figure>
 
-            <figure class="shot-card" data-caption="Measurement History — Chronological visit log with chart trajectory toggle">
-              <img src="assets/iphone-history.png" alt="iPhone Measurement History screen" loading="lazy" />
+            <figure class="shot-card" data-caption="3. Height, weight and BMI — Neutral percentile bands with 8 points each (Free)">
+              <img src="assets/screen-03-height-weight.png" alt="Height and weight charts — Height, weight and BMI" loading="lazy" />
               <figcaption>
-                <strong>Visit History</strong>
-                <span>Chronological log &amp; trajectory overlay</span>
+                <strong>Height, weight and BMI</strong>
+                <span>Height &amp; weight reference curves</span>
               </figcaption>
             </figure>
 
-            <figure class="shot-card" data-caption="Profile &amp; Guest Mode — Create a child profile or run a quick guest calculation">
-              <img src="assets/iphone-welcome.png" alt="iPhone Profile Creation screen" loading="lazy" />
+            <figure class="shot-card" data-caption="4. From birth to 20 years — Under-2 tracking with length, weight, head &amp; Wt/Len (Free)">
+              <img src="assets/screen-04-under2.png" alt="Under-2 infant growth chart — From birth to 20 years" loading="lazy" />
               <figcaption>
-                <strong>Profile &amp; Guest Mode</strong>
-                <span>Quick onboarding &amp; language switcher</span>
+                <strong>From birth to 20 years</strong>
+                <span>Under-2 growth chart (8 points)</span>
               </figcaption>
             </figure>
-          </div>
 
-          <div class="wide-shot-wrap">
-            <figure class="shot-card wide-shot" data-caption="Fullscreen Landscape Curve Inspector — Detailed percentile curves across ages">
-              <img src="assets/iphone-fullscreen-chart.png" alt="iPhone Fullscreen Growth Chart landscape" loading="lazy" />
+            <figure class="shot-card" data-caption="5. Every measurement in one place — Chronological on-device history (Free)">
+              <img src="assets/screen-05-history.png" alt="Measurement history — Every measurement in one place" loading="lazy" />
               <figcaption>
-                <strong>Fullscreen Landscape Chart</strong>
-                <span>Tap to expand full-width interactive curves</span>
+                <strong>Every measurement in one place</strong>
+                <span>Private on-device history log</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card" data-caption="6. A clear report for your doctor — Vector PDF export (Plus, or watch an ad)">
+              <img src="assets/screen-06-pdf.png" alt="Vector PDF report — A clear report for your doctor" loading="lazy" />
+              <figcaption>
+                <span class="caption-badge">★ Plus, or watch an ad</span>
+                <strong>A clear report for your doctor</strong>
+                <span>Vector PDF export (A4 / US Letter)</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card" data-caption="7. Compare siblings — Side-by-side 8-point trajectories (Plus)">
+              <img src="assets/screen-07-compare.png" alt="Comparing two children — Compare siblings" loading="lazy" />
+              <figcaption>
+                <span class="caption-badge">★ Plus</span>
+                <strong>Compare siblings</strong>
+                <span>Two children side by side</span>
               </figcaption>
             </figure>
           </div>
         </div>
 
-        <!-- iPad Gallery -->
-        <div class="gallery-panel" id="panel-ipad" role="tabpanel" hidden>
-          <div class="gallery-grid ipad-grid">
-            <figure class="shot-card" data-caption="iPad Two-Pane Assessment — Measurements and clinical interpretation side by side">
-              <img src="assets/ipad-assessment.png" alt="iPad Pro Two-Pane Assessment screen" loading="lazy" />
+        <!-- Tablet Landscape Gallery (4 Free/Plus separated slides) -->
+        <div class="gallery-panel" id="panel-tablet" role="tabpanel" hidden>
+          <div class="gallery-grid tablet-grid">
+            <figure class="shot-card" data-caption="Result &amp; Growth Chart (Free)">
+              <img src="assets/tablet-01-result-chart.png" alt="Tablet landscape: result and growth chart" loading="lazy" />
               <figcaption>
-                <strong>Two-Pane Assessment</strong>
-                <span>Inputs &amp; evaluation side by side</span>
+                <strong>Result &amp; growth chart</strong>
+                <span>Free core tracking</span>
               </figcaption>
             </figure>
 
-            <figure class="shot-card" data-caption="iPad Growth Curves — Cohort filters, 120% P95 toggle, and plotted visit history">
-              <img src="assets/ipad-curves.png" alt="iPad Pro Growth Curves screen" loading="lazy" />
+            <figure class="shot-card" data-caption="Height, weight and BMI (Free)">
+              <img src="assets/tablet-02-height-weight.png" alt="Tablet landscape: height and weight charts" loading="lazy" />
               <figcaption>
-                <strong>Widescreen Growth Curves</strong>
-                <span>Cohort zoom &amp; plotted history</span>
+                <strong>Height, weight and BMI</strong>
+                <span>Neutral reference bands</span>
               </figcaption>
             </figure>
 
-            <figure class="shot-card" data-caption="iPad Measurement History — Multi-visit trajectory and chart visibility controls">
-              <img src="assets/ipad-history.png" alt="iPad Pro Measurement History screen" loading="lazy" />
+            <figure class="shot-card" data-caption="From birth to 20 years &amp; History (Free)">
+              <img src="assets/tablet-03-under2-history.png" alt="Tablet landscape: under-2 chart and measurement history" loading="lazy" />
               <figcaption>
-                <strong>Measurement History</strong>
-                <span>Track growth milestones over time</span>
+                <strong>Under-2 &amp; history</strong>
+                <span>Infants to teens, stored locally</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card" data-caption="PDF report (Plus, or watch an ad) &amp; Sibling comparison (Plus)">
+              <img src="assets/tablet-04-pdf-compare.png" alt="Tablet landscape: PDF report and sibling comparison" loading="lazy" />
+              <figcaption>
+                <span class="caption-badge">★ Plus</span>
+                <strong>PDF report &amp; sibling comparison</strong>
+                <span>PDF is also free with a short ad</span>
               </figcaption>
             </figure>
           </div>
@@ -295,23 +383,32 @@
     </section>
 
     <!-- Privacy & Disclaimer -->
-    <section id="privacy" class="section section-alt">
+    <section id="privacy" class="section">
       <div class="container privacy-grid">
         <div class="info-box">
           <span class="eyebrow">Privacy Commitment</span>
-          <h2>Your family's health data never leaves your device</h2>
+          <h2>Your child's measurements stay on your device unless you choose to share them</h2>
           <p>
-            Child profiles, dates of birth, height, weight, and calculated BMI records are stored
-            exclusively in local device storage. We do not collect, upload, or require user accounts.
+            Child profiles, dates of birth, height, weight, head circumference, and calculated percentiles
+            are stored strictly in local device storage with no account, cloud server, or remote database.
+            Backups, CSV files, and PDF reports are only created and shared when you explicitly choose to export them.
           </p>
           <div class="info-links">
+            <a
+              href="https://cosmineanu.github.io/mobileapps/cbmi/privacy_policy_cbmi_android.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              Android Privacy Policy
+            </a>
             <a
               href="https://cosmineanu.github.io/mobileapps/cbmi/privacy_policy_cbmi_ios.html"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-outline"
             >
-              Read Privacy Policy
+              iOS Privacy Policy
             </a>
             <a href="mailto:tedrasoft@gmail.com" class="btn btn-text">
               Support: tedrasoft@gmail.com
@@ -320,11 +417,19 @@
         </div>
 
         <div class="disclaimer-box">
-          <h3>Clinical Screening Disclaimer</h3>
+          <h3>Medical Disclaimer</h3>
           <p>
-            Child BMI Calculator is intended for informational and clinical screening support only
-            and does not replace professional medical advice, diagnosis, or treatment from a
-            qualified pediatrician or healthcare provider.
+            Child BMI &amp; Growth Charts is not a medical device and does not diagnose, treat, cure, or
+            prevent any medical condition. It is for information only. Always consult a doctor or other
+            healthcare professional for medical advice, diagnosis or treatment.
+          </p>
+          <p class="ref-sources">
+            <strong>Reproduced from:</strong><br />
+            &bull; WHO child growth standards: length/height-for-age, weight-for-age, weight-for-length, weight-for-height and body mass index-for age: methods and development. &copy; World Health Organization 2006<br />
+            &bull; WHO child growth standards: head circumference-for-age, arm circumference-for-age, triceps skinfold-for-age and subscapular skinfold-for-age: methods and development. &copy; World Health Organization 2007<br />
+            &bull; WHO child growth standards: growth velocity based on weight, length and head circumference: methods and development. &copy; World Health Organization 2009<br />
+            &bull; de Onis M, Onyango AW, Borghi E, Siyam A, Nishida C, Siekmann J. Development of a WHO growth reference for school-aged children and adolescents. Bulletin of the World Health Organization 2007; 85:660-7.<br />
+            &bull; CDC 2000 LMS &amp; CDC 2022 Extended BMI-for-Age Growth Charts.
           </p>
         </div>
       </div>
@@ -335,7 +440,7 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <img src="assets/app-icon.png" alt="" class="footer-icon" />
-        <span>Child BMI Calculator</span>
+        <span>Child BMI &amp; Growth Charts</span>
       </div>
       <div class="footer-links">
         <a
@@ -344,10 +449,15 @@
           rel="noopener noreferrer"
         >App Store</a>
         <a
+          href="https://cosmineanu.github.io/mobileapps/cbmi/privacy_policy_cbmi_android.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Android Privacy</a>
+        <a
           href="https://cosmineanu.github.io/mobileapps/cbmi/privacy_policy_cbmi_ios.html"
           target="_blank"
           rel="noopener noreferrer"
-        >Privacy Policy</a>
+        >iOS Privacy</a>
         <a href="mailto:tedrasoft@gmail.com">Contact</a>
       </div>
     </div>

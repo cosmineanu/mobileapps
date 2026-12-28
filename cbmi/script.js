@@ -1,8 +1,8 @@
 (() => {
   const tabButtons = document.querySelectorAll(".tab-btn");
   const panels = {
-    iphone: document.getElementById("panel-iphone"),
-    ipad: document.getElementById("panel-ipad"),
+    phone: document.getElementById("panel-phone"),
+    tablet: document.getElementById("panel-tablet"),
   };
 
   tabButtons.forEach((btn) => {

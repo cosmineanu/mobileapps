@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Child BMI &amp; Growth Charts (Android) — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #faf8ff;
+      --surface: #ffffff;
+      --surface-low: #f2f3ff;
+      --ink: #131b2e;
+      --ink-muted: #4b5563;
+      --outline: #dbe3f0;
+      --primary: #006194;
+      --emerald: #006c49;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding: 32px 16px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: 20px;
+      padding: 36px 40px;
+      box-shadow: 0 10px 30px rgba(19, 27, 46, 0.06);
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .updated {
+      color: var(--ink-muted);
+      font-style: italic;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--surface-low);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: var(--primary);
+    }
+
+    .callout {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-left: 4px solid var(--emerald);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 20px 0 26px;
+      color: #064e3b;
+    }
+
+    .callout strong {
+      color: var(--emerald);
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--outline);
+      margin: 28px 0;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 18px 0 8px;
+    }
+
+    ul {
+      margin: 0 0 14px 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 8px;
+      border: 1px solid var(--outline);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--outline);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-low);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 24px 18px;
+        border-radius: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <p style="margin-bottom: 12px; font-size: 0.9rem;"><a href="https://cosmineanu.github.io/mobileapps/cbmi/">← Child BMI &amp; Growth Charts</a></p>
+    <h1>Child BMI &amp; Growth Charts — Privacy Policy (Android)</h1>
+    <p class="updated">Last updated: December 28, 2026 &nbsp;•&nbsp; Package: <code>com.dragos.cbmi</code></p>
+
+    <p>
+      This Privacy Policy describes how <strong>Child BMI &amp; Growth Charts</strong> (formerly <em>Child BMI Calculator</em>; Android package <code>com.dragos.cbmi</code>, "we", "our", or "the Application")
+      handles information on Android devices distributed through Google Play.
+    </p>
+
+    <div class="callout">
+      <strong>Key Privacy Commitment:</strong> Your child's measurements stay on your device unless you choose to share them.
+      Child BMI &amp; Growth Charts does NOT operate cloud servers, user accounts, or remote databases, disables automatic Android cloud backup
+      (<code>android:allowBackup="false"</code>), and never uploads child profiles, dates of birth, height, weight, head circumference,
+      or calculated percentiles without your explicit action.
+    </div>
+
+    <hr />
+
+    <section>
+      <h2>1. Local Data Storage &amp; Optional User-Initiated Sharing</h2>
+      <p>
+        All anthropometric and child growth data entered in the Application is stored strictly <strong>locally on your device</strong>
+        using standard Android <code>SharedPreferences</code>:
+      </p>
+      <ul>
+        <li><strong>Child Profiles:</strong> Child name or alias, biological sex, and date of birth.</li>
+        <li><strong>Measurement History:</strong> Dates of measurement, height/length (including optional lying/standing position), weight, optional head circumference, and live-computed BMI, Height/Length-for-Age, Weight-for-Age, Head Circumference-for-Age, and Weight-for-Length/Height percentiles and Z-scores based on WHO 2006 (0–5y), WHO 2007 (5–19y), CDC 2000 LMS, and CDC 2022 Extended BMI-for-Age reference tables.</li>
+        <li><strong>App Preferences &amp; Cached Entitlements:</strong> Selected language (English, Spanish, German, French, Italian, Romanian), unit system (Metric or Imperial), growth reference preference (US, WHO, or CDC), dismissed tips, and locally cached in-app purchase entitlement flags.</li>
+      </ul>
+      <p><strong>Guest Mode:</strong> Measurements entered without creating a profile are processed purely in memory and are not persisted between app launches.</p>
+
+      <h3>Optional User-Initiated Exports &amp; Backups</h3>
+      <p>You may optionally export or share data using the Android system share sheet or file picker:</p>
+      <ul>
+        <li><strong>Backup &amp; Restore (JSON / CSV):</strong> Save an unencrypted JSON backup or CSV spreadsheet to storage or another app you choose, or import a file you select.</li>
+        <li><strong>Pediatrician PDF Reports &amp; Text Summaries:</strong> Generate print-friendly vector PDF growth reports (with an option to hide your child's name) to print or share with a caregiver or healthcare provider.</li>
+      </ul>
+      <p>We never receive copies of exported files, backups, or PDF reports; they are handled directly by Android and the destination you choose.</p>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>2. In-App Purchases (Google Play Billing)</h2>
+      <p>
+        The Application offers optional one-time in-app purchases — <strong>Remove Ads</strong> (<code>com.dragos.cbmi.noads</code>, permanently removes banner, interstitial, and rewarded ad prompts) and
+        <strong>Child BMI Plus</strong> (<code>com.dragos.cbmi.plus</code>, includes ad removal, unlimited child profiles, side-by-side sibling comparison, and unlimited vector PDF reports) — processed securely by <strong>Google Play Billing</strong>.
+      </p>
+      <ul>
+        <li>We do not collect, view, or store your payment card details or billing address.</li>
+        <li>Purchase verification, receipts, and restore checks are handled directly by Google Play in accordance with Google's Privacy Policy.</li>
+      </ul>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>3. Third-Party Advertising (Google AdMob) &amp; Android Advertising ID</h2>
+      <p>
+        In the free tier of the Application (when ads have not been removed via <strong>Remove Ads</strong> or <strong>Child BMI Plus</strong>),
+        we integrate the <strong>Google Mobile Ads SDK (AdMob)</strong> — supporting banner, interstitial, and optional rewarded video ads (for example, watching a short video to export a single PDF report) — and the <strong>Google User Messaging Platform (UMP) SDK</strong>.
+        These services may automatically collect and transmit the following technical data over encrypted HTTPS connections:
+      </p>
+      <ul>
+        <li><strong>Android Advertising ID (<code>AD_ID</code>):</strong> Used for ad delivery, frequency capping, attribution, and fraud prevention.</li>
+        <li><strong>Approximate Location (IP-based):</strong> Coarse location inferred from IP address for ad localization and regulatory compliance.</li>
+        <li><strong>App Interactions:</strong> Ad impression and tap interaction events.</li>
+        <li><strong>Diagnostics &amp; Crash Logs:</strong> Performance and stability telemetry used by Google SDKs for diagnostics and fraud prevention.</li>
+      </ul>
+      <p>This data is processed directly by Google in accordance with Google's policies:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use its services</a></li>
+      </ul>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>4. Consent Management (GDPR / UK / EEA) &amp; Ad Controls</h2>
+      <p>
+        In regions covered by the General Data Protection Regulation (GDPR), UK privacy laws, or similar regulations, the Application presents
+        an in-app consent dialog powered by Google UMP before requesting personalized ads. You can change your consent preferences at any time:
+      </p>
+      <ul>
+        <li>Open <strong>Settings → Privacy Settings</strong> inside the Application (when available in your region).</li>
+        <li>Or reset/delete your Android Advertising ID on your device via <strong>Settings → Google → Ads</strong> (or <strong>Settings → Security &amp; privacy → Privacy → Ads</strong> depending on Android version).</li>
+      </ul>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>5. Google Play Data Safety Summary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Data Type</th>
+              <th>Collected / Shared</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Health &amp; Child Growth Data</strong></td>
+              <td>Profiles, height, weight, HC, dates of birth</td>
+              <td><strong>No</strong> (stored locally on device only)</td>
+              <td>On-device BMI &amp; growth calculation</td>
+            </tr>
+            <tr>
+              <td><strong>Device or other IDs</strong></td>
+              <td>Android Advertising ID (<code>AD_ID</code>)</td>
+              <td>Yes — Google AdMob SDK (free tier only)</td>
+              <td>Advertising, analytics, fraud prevention</td>
+            </tr>
+            <tr>
+              <td><strong>App activity</strong></td>
+              <td>Ad impressions &amp; taps</td>
+              <td>Yes — Google AdMob SDK (free tier only)</td>
+              <td>Advertising, analytics, fraud prevention</td>
+            </tr>
+            <tr>
+              <td><strong>Location</strong></td>
+              <td>Approximate location (IP-based)</td>
+              <td>Yes — Google AdMob SDK (free tier only)</td>
+              <td>Advertising, analytics, fraud prevention</td>
+            </tr>
+            <tr>
+              <td><strong>App info &amp; performance</strong></td>
+              <td>Crash logs &amp; diagnostics</td>
+              <td>Yes — Google SDKs</td>
+              <td>App functionality, analytics, stability</td>
+            </tr>
+            <tr>
+              <td><strong>Financial info</strong></td>
+              <td>Purchase history</td>
+              <td>Yes — Google Play Billing (not shared with advertisers)</td>
+              <td>Fulfilling &amp; restoring one-time purchases</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>6. Children's Privacy</h2>
+      <p>
+        The Application is intended for use by parents, legal guardians, caregivers, pediatricians, and healthcare professionals to track
+        child growth patterns (ages 0–20 years). It is not directed at children under 13 and does not knowingly collect personal
+        information directly from children.
+      </p>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>7. Data Retention &amp; Deletion</h2>
+      <p>
+        Because Child BMI &amp; Growth Charts has no user accounts or developer servers, you have immediate control over all stored data:
+      </p>
+      <ul>
+        <li><strong>Delete individual records or profiles:</strong> Use the in-app delete controls on the Profile or History screens.</li>
+        <li><strong>Delete all local data:</strong> Clear the app's storage in Android Settings (<strong>Apps → Child BMI &amp; Growth Charts → Storage → Clear storage</strong>) or uninstall the Application.</li>
+        <li><strong>Reset Advertising ID:</strong> Manage or delete your Advertising ID in Android system settings as described in Section 4.</li>
+      </ul>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>8. Medical Disclaimer</h2>
+      <p>
+        Child BMI &amp; Growth Charts is not a medical device and does not diagnose, treat, cure, or prevent any medical condition.
+        It is for information only. Always consult a doctor or other healthcare professional for medical advice, diagnosis, or treatment.
+      </p>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>9. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy periodically to reflect legal or feature updates. Revised versions will be posted at this URL
+        with an updated "Last updated" date.
+      </p>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>10. Contact Us</h2>
+      <p>For questions about this Privacy Policy or data practices, contact:</p>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:tedrasoft@gmail.com">tedrasoft@gmail.com</a></li>
+        <li><strong>App Website:</strong> <a href="https://cosmineanu.github.io/mobileapps/cbmi/">https://cosmineanu.github.io/mobileapps/cbmi/</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
