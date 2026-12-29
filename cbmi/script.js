@@ -3,6 +3,7 @@
   const panels = {
     phone: document.getElementById("panel-phone"),
     tablet: document.getElementById("panel-tablet"),
+    landscape: document.getElementById("panel-landscape"),
   };
 
   tabButtons.forEach((btn) => {

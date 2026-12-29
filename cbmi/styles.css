@@ -130,6 +130,7 @@ body {
   padding: 8px 15px;
   font-size: 0.86rem;
   border-radius: 10px;
+  white-space: nowrap;
 }
 
 .btn-primary {
@@ -237,6 +238,7 @@ body {
   flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 30px;
+  scroll-margin-top: 96px;
 }
 
 .trust-strip {
@@ -635,12 +637,6 @@ body {
 }
 
 /* Responsive */
-.btn-static {
-  cursor: default;
-  pointer-events: none;
-  opacity: 0.9;
-}
-
 /* Free vs Optional Plans */
 .plans-grid {
   display: grid;

@@ -37,14 +37,7 @@
         <a href="#privacy">Privacy</a>
       </nav>
 
-      <a
-        href="https://apps.apple.com/us/app/child-bmi-calculator-body-mass-indicator-for-children/id859220161"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-primary btn-sm"
-      >
-        App Store
-      </a>
+      <a href="#download" class="btn btn-primary btn-sm">Get the app</a>
     </div>
   </header>
 
@@ -64,7 +57,7 @@
             private on-device measurement history.
           </p>
 
-          <div class="hero-actions">
+          <div class="hero-actions" id="download">
             <a
               href="https://apps.apple.com/us/app/child-bmi-calculator-body-mass-indicator-for-children/id859220161"
               target="_blank"
@@ -73,9 +66,14 @@
             >
               Download on the App Store
             </a>
-            <span class="btn btn-ghost btn-static" aria-label="Google Play coming soon">
-              Google Play • Coming Soon
-            </span>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.dragos.cbmi"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-emerald"
+            >
+              Get it on Google Play
+            </a>
           </div>
 
           <div class="trust-strip">
@@ -276,6 +274,15 @@
             >
               Tablet Landscape (4)
             </button>
+            <button
+              type="button"
+              class="tab-btn"
+              data-device="landscape"
+              role="tab"
+              aria-selected="false"
+            >
+              Landscape (7)
+            </button>
           </div>
         </div>
 
@@ -379,6 +386,68 @@
             </figure>
           </div>
         </div>
+
+        <!-- Landscape Gallery (7 framed screens) -->
+        <div class="gallery-panel" id="panel-landscape" role="tabpanel" hidden>
+          <div class="gallery-grid tablet-grid">
+            <figure class="shot-card" data-caption="1. Result &amp; percentile gauge — Landscape (Free)">
+              <img src="assets/landscape-01-result.png" alt="Landscape: result and percentile gauge" loading="lazy" />
+              <figcaption>
+                <strong>See your child's percentile in seconds</strong>
+                <span>Result &amp; percentile gauge (landscape)</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card" data-caption="2. BMI growth chart — Landscape (Free)">
+              <img src="assets/landscape-02-chart.png" alt="Landscape: BMI growth chart" loading="lazy" />
+              <figcaption>
+                <strong>Follow growth over time</strong>
+                <span>BMI chart across 8 measurements</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card" data-caption="3. Height chart — Landscape (Free)">
+              <img src="assets/landscape-03-height.png" alt="Landscape: height growth chart" loading="lazy" />
+              <figcaption>
+                <strong>Height-for-age curve</strong>
+                <span>Neutral reference bands</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card" data-caption="4. Weight chart — Landscape (Free)">
+              <img src="assets/landscape-04-weight.png" alt="Landscape: weight growth chart" loading="lazy" />
+              <figcaption>
+                <strong>Weight-for-age curve</strong>
+                <span>Neutral reference bands</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card" data-caption="5. Under-2 infant growth chart — Landscape (Free)">
+              <img src="assets/landscape-05-under2.png" alt="Landscape: under-2 growth chart" loading="lazy" />
+              <figcaption>
+                <strong>From birth to 20 years</strong>
+                <span>Under-2 growth chart (8 points)</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card" data-caption="6. On-device measurement history — Landscape (Free)">
+              <img src="assets/landscape-06-history.png" alt="Landscape: measurement history" loading="lazy" />
+              <figcaption>
+                <strong>Every measurement in one place</strong>
+                <span>Private on-device history log</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card" data-caption="7. Compare siblings side by side — Landscape (Plus)">
+              <img src="assets/landscape-07-compare.png" alt="Landscape: sibling comparison chart" loading="lazy" />
+              <figcaption>
+                <span class="caption-badge">★ Plus</span>
+                <strong>Compare siblings</strong>
+                <span>Two children side by side (landscape)</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -448,6 +517,11 @@
           target="_blank"
           rel="noopener noreferrer"
         >App Store</a>
+        <a
+          href="https://play.google.com/store/apps/details?id=com.dragos.cbmi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Google Play</a>
         <a
           href="https://cosmineanu.github.io/mobileapps/cbmi/privacy_policy_cbmi_android.html"
           target="_blank"
