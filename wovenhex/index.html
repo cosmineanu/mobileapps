@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WovenHex — Relaxing Hex Word Search Game</title>
+  <meta name="description" content="Words that curve, bend, and weave across glowing hexagonal tiles. Explore 320 hand-crafted offline puzzles across 5 scenic worlds in 7 native languages." />
+  <meta property="og:title" content="WovenHex: Word Search" />
+  <meta property="og:description" content="Relaxing hex word search with 320 offline puzzles, 5 scenic worlds, soothing pentatonic audio, and 7 native languages." />
+  <meta property="og:image" content="assets/feature_graphic_en.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/app_icon_512x512.png" />
+  <style>
+    :root {
+      --bg: #07131e;
+      --bg-2: #0c2231;
+      --surface: rgba(255, 255, 255, 0.06);
+      --surface-strong: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f4f9fa;
+      --muted: #b0c7cf;
+      --accent: #4ce0b3;
+      --gold: #ffd166;
+      --pink: #ff9ec4;
+      --cyan: #3bf4fb;
+      --world-glow: rgba(76, 224, 179, 0.28);
+      --radius: 22px;
+      --maxw: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(27, 107, 104, 0.42), transparent 45%),
+        radial-gradient(circle at 85% 22%, rgba(124, 62, 102, 0.34), transparent 44%),
+        radial-gradient(circle at 50% 85%, rgba(16, 42, 92, 0.45), transparent 55%),
+        linear-gradient(180deg, #07131e 0%, #0b1c2a 50%, #06101b 100%);
+      background-attachment: fixed;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Subtle hexagonal lattice overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image:
+        radial-gradient(circle at 50% 50%, transparent 58%, #ffffff 59%, #ffffff 61%, transparent 62%);
+      background-size: 84px 72px;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 19, 30, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      font-size: 1.05rem;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(76, 224, 179, 0.25);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      color: #0b2429 !important;
+      font-weight: 800 !important;
+      font-size: 0.88rem !important;
+      white-space: nowrap;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 56px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.36);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.1rem);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .grad-text {
+      background: linear-gradient(90deg, #ffffff 10%, var(--gold) 58%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      font-size: 1.14rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      color: #082026;
+      box-shadow: 0 10px 30px rgba(76, 224, 179, 0.28);
+    }
+    .btn-secondary {
+      background: var(--surface-strong);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 8px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.15;
+    }
+    .stat span {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Hero phone showcase */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 510px;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 158, 196, 0.32), rgba(76, 224, 179, 0.16), transparent 70%);
+      filter: blur(26px);
+      z-index: 0;
+    }
+    .phone {
+      position: relative;
+      border-radius: 34px;
+      padding: 8px;
+      background: linear-gradient(160deg, #273747, #0c1520);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.58);
+      overflow: hidden;
+    }
+    .phone img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 26px;
+    }
+    .hero-phone-back {
+      width: 240px;
+      transform: rotate(-7deg) translate(-68px, 18px);
+      z-index: 1;
+      opacity: 0.94;
+    }
+    .hero-phone-front {
+      width: 268px;
+      position: absolute;
+      transform: rotate(5deg) translate(62px, -10px);
+      z-index: 2;
+      animation: floatPhone 5.5s ease-in-out infinite;
+    }
+    @keyframes floatPhone {
+      0%, 100% { transform: rotate(5deg) translate(62px, -10px); }
+      50% { transform: rotate(5deg) translate(62px, -22px); }
+    }
+
+    /* Sections */
+    section { padding: 68px 0; }
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+    .section-head .tag {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+    h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 900;
+      line-height: 1.14;
+      margin-bottom: 12px;
+    }
+    .section-head p { color: var(--muted); font-size: 1.04rem; }
+
+    /* Video Showcase */
+    .video-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pill-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.32); }
+    .pill-btn.active {
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      color: #092127;
+      border-color: transparent;
+    }
+    .video-frame {
+      max-width: 960px;
+      margin: 0 auto;
+      border-radius: 26px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+      transition: max-width 0.25s ease;
+    }
+    .video-frame.vertical {
+      max-width: 390px;
+    }
+    .video-frame iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 18px;
+      background: #06101b;
+    }
+    .video-frame.vertical iframe {
+      aspect-ratio: 9 / 16;
+    }
+    .video-caption {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .video-caption a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .video-caption a:hover { text-decoration: underline; }
+
+    /* Worlds Explorer */
+    .world-card {
+      display: grid;
+      grid-template-columns: 1fr 0.72fr;
+      gap: 40px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      position: relative;
+      overflow: hidden;
+    }
+    .world-card::before {
+      content: "";
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      right: -110px;
+      top: -110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--world-glow), transparent 70%);
+      pointer-events: none;
+    }
+    .world-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .world-meta {
+      position: relative;
+      z-index: 1;
+    }
+    .world-meta .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .world-meta h3 {
+      font-size: 2.15rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .world-meta p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      margin-bottom: 22px;
+    }
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+    .chip {
+      padding: 7px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-weight: 800;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      color: #fff;
+    }
+    .world-phone-wrap {
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+    .world-phone-wrap .phone { width: 256px; }
+
+    /* Feature Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 209, 102, 0.45);
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      background: linear-gradient(135deg, rgba(76, 224, 179, 0.22), rgba(255, 209, 102, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 16px;
+    }
+    .feature-card h3 { font-size: 1.16rem; font-weight: 800; margin-bottom: 8px; }
+    .feature-card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Screenshot Gallery */
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+    }
+    .gallery-item {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+    .gallery-item:hover { transform: translateY(-4px) scale(1.02); }
+    .gallery-item img { display: block; width: 100%; height: auto; }
+
+    /* Store Packs Preview */
+    .iap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .iap-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+    }
+    .iap-card.highlight { border-color: rgba(255, 209, 102, 0.65); }
+    .iap-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 22px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .iap-card h4 { font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
+    .iap-card .price { color: var(--gold); font-weight: 900; font-size: 1.08rem; margin-bottom: 6px; }
+    .iap-card p { color: var(--muted); font-size: 0.85rem; }
+
+    /* CTA Banner */
+    .cta-box {
+      text-align: center;
+      padding: 54px 28px;
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(76, 224, 179, 0.22), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 209, 102, 0.2), transparent 50%),
+        rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .cta-box img { width: 88px; height: 88px; border-radius: 22px; margin-bottom: 16px; }
+    .cta-box h2 { margin-bottom: 10px; }
+    .cta-box p { color: var(--muted); margin-bottom: 24px; max-width: 560px; margin-inline: auto; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 10, 18, 0.92);
+      place-items: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox img {
+      max-height: 90vh;
+      max-width: 92vw;
+      border-radius: 22px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 40px; }
+      .hero p { margin-inline: auto; }
+      .hero-actions, .stats { justify-content: center; }
+      .world-card { grid-template-columns: 1fr; text-align: center; }
+      .word-chips { justify-content: center; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .iap-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .features-grid, .iap-grid { grid-template-columns: 1fr; }
+      .hero-phone-back { width: 185px; transform: rotate(-6deg) translate(-48px, 14px); }
+      .hero-phone-front { width: 205px; transform: rotate(5deg) translate(46px, -6px); }
+      .hero-visual { min-height: 410px; }
+    }
+  </style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <img src="assets/app_icon_512x512.png" alt="WovenHex Icon" />
+      <span>WOVENHEX</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#trailer">Trailer</a></li>
+      <li><a href="#worlds">Worlds</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#screenshots">Screenshots</a></li>
+      <li><a href="privacy_policy.html">Privacy</a></li>
+      <li><a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.wovenhex.game" target="_blank" rel="noopener">Google Play</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Android Word Puzzle &bull; 100% Offline</span>
+      <h1><span class="grad-text">Words That Curve &amp; Weave</span></h1>
+      <p>
+        A calm, tactile twist on classic word search. Slide across glowing hexagonal tiles,
+        watch every solved word shimmer like a jewel ribbon, and unwind with soothing
+        pentatonic chimes across five atmospheric worlds.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.wovenhex.game" target="_blank" rel="noopener">
+          &#9654;&nbsp; Get it on Google Play
+        </a>
+        <a class="btn btn-secondary" href="#trailer">Watch Trailer</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>320</strong><span>Puzzles per Language</span></div>
+        <div class="stat"><strong>5</strong><span>Scenic Worlds</span></div>
+        <div class="stat"><strong>7</strong><span>Native Languages</span></div>
+        <div class="stat"><strong>2,240</strong><span>Hand-Crafted Boards</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-glow"></div>
+      <div class="phone hero-phone-back">
+        <img src="assets/screens/en/02_sakura_cherry.jpg" alt="WovenHex Sakura Twilight — Cherry Tree level" />
+      </div>
+      <div class="phone hero-phone-front">
+        <img src="assets/screens/en/05_cove_glowing_sea.jpg" alt="WovenHex Bioluminescent Cove — Glowing Sea level" />
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAILER / VIDEO SHOWCASE -->
+  <section id="trailer">
+    <div class="section-head">
+      <span class="tag">Watch In Action</span>
+      <h2>Live Gameplay Across the Best Levels</h2>
+      <p>Recorded directly from WovenHex with real bending-path swipes and synthesized pentatonic audio.</p>
+    </div>
+    <div class="video-tabs">
+      <button class="pill-btn active" onclick="switchVideo('promo', this)">Official Promo (16:9)</button>
+      <button class="pill-btn" onclick="switchVideo('gameplay', this)">Gameplay Showcase (16:9)</button>
+      <button class="pill-btn" onclick="switchVideo('short', this)">Promo Short (9:16)</button>
+    </div>
+    <div class="video-frame" id="videoFrame">
+      <iframe
+        id="mainVideo"
+        src="https://www.youtube-nocookie.com/embed/2-4WS3n4lH0?rel=0"
+        title="WovenHex — Official Promo Video"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p class="video-caption">
+      Watch directly on YouTube:
+      <a id="videoLink" href="https://youtu.be/2-4WS3n4lH0" target="_blank" rel="noopener">youtu.be/2-4WS3n4lH0</a>
+    </p>
+  </section>
+
+  <!-- 5 SCENIC WORLDS EXPLORER -->
+  <section id="worlds">
+    <div class="section-head">
+      <span class="tag">Five Atmospheric Worlds</span>
+      <h2>A Journey Through Light &amp; Sound</h2>
+      <p>Tap any world below to preview its signature palette and featured showcase level.</p>
+    </div>
+    <div class="world-pills">
+      <button class="pill-btn active" onclick="selectWorld(0, this)">Alpine Meadow</button>
+      <button class="pill-btn" onclick="selectWorld(1, this)">Sakura Twilight</button>
+      <button class="pill-btn" onclick="selectWorld(2, this)">Aurora Fjord</button>
+      <button class="pill-btn" onclick="selectWorld(3, this)">Golden Oasis</button>
+      <button class="pill-btn" onclick="selectWorld(4, this)">Bioluminescent Cove</button>
+    </div>
+    <div class="world-card" id="worldCard">
+      <div class="world-meta">
+        <span class="badge" id="worldBadge">World 1 &bull; Level 23</span>
+        <h3 id="worldTitle">Alpine Meadow</h3>
+        <p id="worldDesc">Sunlit peaks, crisp morning air, and blooming wildflowers. Trace curving paths through warm cream hexes accented with emerald and gold jewel ribbons.</p>
+        <div class="word-chips" id="worldChips">
+          <span class="chip">DAISY</span>
+          <span class="chip">POPPY</span>
+          <span class="chip">VIOLET</span>
+          <span class="chip">CLOVER</span>
+          <span class="chip">TULIP</span>
+        </div>
+        <p style="font-size:0.88rem;margin:0;color:var(--accent);font-weight:700;" id="worldRange">Journey Levels 1–40 &bull; Nature, farm &amp; hiking themes</p>
+      </div>
+      <div class="world-phone-wrap">
+        <div class="phone">
+          <img id="worldImg" src="assets/screens/en/01_alpine_wildflowers.jpg" alt="World showcase screenshot" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY FEATURES -->
+  <section id="features">
+    <div class="section-head">
+      <span class="tag">Designed For Calm Focus</span>
+      <h2>Everything You Love in a Word Puzzle</h2>
+      <p>No clutter, no timers, no forced stress — just smooth tactile discovery.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">&#11042;</div>
+        <h3>Bending Hex Paths</h3>
+        <p>Words curve and twist across neighboring hexagons in six directions — never stuck in rigid straight lines.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#10227;</div>
+        <h3>60&deg; Board Rotation</h3>
+        <p>Spin the entire hex cluster with a single tap whenever you want a fresh angle on tricky hidden words.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#10024;</div>
+        <h3>Bonus Word Jar &amp; Hints</h3>
+        <p>Find extra real words hidden inside the grid to earn bonus coins, or use Letter and Path hints anytime.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#127926;</div>
+        <h3>Pentatonic Audio &amp; Haptics</h3>
+        <p>Every swipe plays soothing harmonic chimes paired with crisp tactile feedback — toggle both anytime.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#127757;</div>
+        <h3>7 Native Languages</h3>
+        <p>English, German, Spanish, French, Italian, Portuguese &amp; Romanian — written natively, never machine-translated.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#9992;&#65039;</div>
+        <h3>Play 100% Offline</h3>
+        <p>All 200 journey levels, 60 daily weaves, and 6 themed packs work smoothly with zero Wi-Fi required.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS BY LANGUAGE -->
+  <section id="screenshots">
+    <div class="section-head">
+      <span class="tag">Multi-Language Gallery</span>
+      <h2>Explore Every Supported Language</h2>
+      <p>Switch instantly inside the app or preview authentic captures below. Tap any image to enlarge.</p>
+    </div>
+    <div class="lang-bar">
+      <button class="pill-btn active" onclick="selectLang('en', this)">EN</button>
+      <button class="pill-btn" onclick="selectLang('de', this)">DE</button>
+      <button class="pill-btn" onclick="selectLang('es', this)">ES</button>
+      <button class="pill-btn" onclick="selectLang('fr', this)">FR</button>
+      <button class="pill-btn" onclick="selectLang('it', this)">IT</button>
+      <button class="pill-btn" onclick="selectLang('pt', this)">PT</button>
+      <button class="pill-btn" onclick="selectLang('ro', this)">RO</button>
+    </div>
+    <div class="gallery-strip" id="galleryStrip"></div>
+  </section>
+
+  <!-- OPTIONAL STORE PACKS -->
+  <section id="store">
+    <div class="section-head">
+      <span class="tag">Fair &amp; Optional</span>
+      <h2>Free to Play, Optional Upgrades</h2>
+      <p>Every puzzle can be completed without paying. Optional coin packs and a one-time ad removal are handled securely by Google Play.</p>
+    </div>
+    <div class="iap-grid">
+      <div class="iap-card">
+        <img src="assets/iaps/iap_remove_ads_256x256.jpg" alt="Remove Forced Ads" />
+        <h4>Remove Forced Ads</h4>
+        <div class="price">$2.99 &bull; Once</div>
+        <p>No forced ads between levels forever. Optional reward videos stay available.</p>
+      </div>
+      <div class="iap-card">
+        <img src="assets/iaps/iap_coins_250_256x256.jpg" alt="Starter Pouch" />
+        <h4>Starter Pouch</h4>
+        <div class="price">$0.99</div>
+        <p>+250 coins for letter and glowing path hints whenever you want a nudge.</p>
+      </div>
+      <div class="iap-card">
+        <img src="assets/iaps/iap_coins_800_256x256.jpg" alt="Garden Chest" />
+        <h4>Garden Chest</h4>
+        <div class="price">$2.49</div>
+        <p>+800 coins to explore all five scenic worlds with extra ease.</p>
+      </div>
+      <div class="iap-card highlight">
+        <img src="assets/iaps/iap_coins_2000_256x256.jpg" alt="Royal Hive" />
+        <h4>Royal Hive</h4>
+        <div class="price">$4.99 &bull; Best Value</div>
+        <p>+2,000 coins for all 320 puzzles, daily weaves, and themed packs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="cta-box">
+      <img src="assets/app_icon_512x512.png" alt="WovenHex App Icon" />
+      <h2>Ready to Weave Every Word?</h2>
+      <p>Download WovenHex for Android and unwind with 320 hand-crafted hexagonal word puzzles in your favorite language.</p>
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.wovenhex.game" target="_blank" rel="noopener">
+        &#9654;&nbsp; Download on Google Play
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>&copy; 2026 Dragos Cosmineanu &bull; WovenHex &bull; Package: <code>com.wovenhex.game</code></div>
+    <div class="footer-links">
+      <a href="privacy_policy.html">Privacy Policy</a>
+      <a href="mailto:tedrasoft@gmail.com">Contact Support</a>
+      <a href="#top">Back to Top</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightboxImg" src="" alt="Expanded WovenHex screenshot" />
+</div>
+
+<script>
+  const WORLDS = [
+    {
+      badge: "World 1 • Level 23: Wildflowers",
+      title: "Alpine Meadow",
+      desc: "Sunlit peaks, crisp morning air, and blooming wildflowers. Trace curving paths through warm cream hexes accented with emerald and gold jewel ribbons.",
+      words: ["DAISY", "POPPY", "VIOLET", "CLOVER", "TULIP"],
+      range: "Journey Levels 1–40 • Nature, farm & hiking themes",
+      img: "assets/screens/en/01_alpine_wildflowers.jpg",
+      glow: "rgba(76, 224, 179, 0.34)"
+    },
+    {
+      badge: "World 2 • Level 41: Cherry Tree",
+      title: "Sakura Twilight",
+      desc: "Drifting petals, glowing lanterns, and serene evening arts. Every solved word blooms in rose, amber, and violet across soft twilight glass.",
+      words: ["PETAL", "PINK", "BLOSSOM", "BRANCH", "ROOT"],
+      range: "Journey Levels 41–80 • Home, arts & hobbies themes",
+      img: "assets/screens/en/02_sakura_cherry.jpg",
+      glow: "rgba(255, 158, 196, 0.38)"
+    },
+    {
+      badge: "World 3 • Level 91: Our Solar System",
+      title: "Aurora Fjord",
+      desc: "Northern lights, frost-glass tiles, and cosmic wonders. Explore winter nights, planets, and science puzzles lit by shimmering teal auroras.",
+      words: ["SATURN", "VENUS", "EARTH", "MARS", "JUPITER"],
+      range: "Journey Levels 81–120 • Winter, night & science themes",
+      img: "assets/screens/en/03_aurora_solar.jpg",
+      glow: "rgba(92, 242, 214, 0.34)"
+    },
+    {
+      badge: "World 4 • Level 134: Gem Collector",
+      title: "Golden Oasis",
+      desc: "Amber dunes, spice markets, and saffron dusk. Discover sparkling treasures, world travel, and culinary puzzles wrapped in warm sunset hues.",
+      words: ["RUBY", "DIAMOND", "OPAL", "EMERALD", "JADE"],
+      range: "Journey Levels 121–160 • Travel, food & history themes",
+      img: "assets/screens/en/04_oasis_gems.jpg",
+      glow: "rgba(255, 191, 105, 0.36)"
+    },
+    {
+      badge: "World 5 • Level 188: Glowing Sea",
+      title: "Bioluminescent Cove",
+      desc: "Electric tides, coral reefs, and moonlit legends. Trace deep-sea words illuminated in neon cyan, magenta, and pearl against midnight waters.",
+      words: ["JELLY", "LIGHT", "PLANKTON", "GLOW", "NIGHT"],
+      range: "Journey Levels 161–200 • Sea, beach & sailing themes",
+      img: "assets/screens/en/05_cove_glowing_sea.jpg",
+      glow: "rgba(59, 244, 251, 0.34)"
+    }
+  ];
+
+  const GALLERY_FILES = [
+    ["01_alpine_wildflowers.jpg", "Alpine Meadow"],
+    ["02_sakura_cherry.jpg", "Sakura Twilight"],
+    ["03_aurora_solar.jpg", "Aurora Fjord"],
+    ["04_oasis_gems.jpg", "Golden Oasis"],
+    ["05_cove_glowing_sea.jpg", "Bioluminescent Cove"],
+    ["06_worlds_packs.jpg", "Worlds & Packs"],
+    ["07_home_journey.jpg", "Home Screen"]
+  ];
+
+  const VIDEOS = {
+    promo: {
+      embed: "https://www.youtube-nocookie.com/embed/2-4WS3n4lH0?rel=0",
+      url: "https://youtu.be/2-4WS3n4lH0",
+      label: "youtu.be/2-4WS3n4lH0",
+      title: "WovenHex — Official Promo Video",
+      vertical: false
+    },
+    gameplay: {
+      embed: "https://www.youtube-nocookie.com/embed/Q-YbAKBvqxI?rel=0",
+      url: "https://youtu.be/Q-YbAKBvqxI",
+      label: "youtu.be/Q-YbAKBvqxI",
+      title: "WovenHex — Gameplay Showcase",
+      vertical: false
+    },
+    short: {
+      embed: "https://www.youtube-nocookie.com/embed/KlzqIl9dqcs?rel=0",
+      url: "https://youtube.com/shorts/KlzqIl9dqcs",
+      label: "youtube.com/shorts/KlzqIl9dqcs",
+      title: "WovenHex — Promo Short",
+      vertical: true
+    }
+  };
+
+  function switchVideo(mode, btn) {
+    document.querySelectorAll(".video-tabs .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const v = VIDEOS[mode];
+    const frame = document.getElementById("videoFrame");
+    const iframe = document.getElementById("mainVideo");
+    const link = document.getElementById("videoLink");
+    frame.classList.toggle("vertical", v.vertical);
+    iframe.src = v.embed;
+    iframe.title = v.title;
+    link.href = v.url;
+    link.textContent = v.label;
+  }
+
+  function selectWorld(idx, btn) {
+    document.querySelectorAll(".world-pills .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const w = WORLDS[idx];
+    document.getElementById("worldBadge").textContent = w.badge;
+    document.getElementById("worldTitle").textContent = w.title;
+    document.getElementById("worldDesc").textContent = w.desc;
+    document.getElementById("worldRange").textContent = w.range;
+    document.getElementById("worldImg").src = w.img;
+    document.getElementById("worldCard").style.setProperty("--world-glow", w.glow);
+    document.getElementById("worldChips").innerHTML = w.words.map(x => `<span class="chip">${x}</span>`).join("");
+  }
+
+  function selectLang(lang, btn) {
+    if (btn) {
+      document.querySelectorAll(".lang-bar .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    const strip = document.getElementById("galleryStrip");
+    strip.innerHTML = GALLERY_FILES.map(([file, label]) => `
+      <div class="gallery-item" onclick="openLightbox('assets/screens/${lang}/${file}')">
+        <img src="assets/screens/${lang}/${file}" alt="WovenHex ${lang.toUpperCase()} — ${label}" loading="lazy" />
+      </div>
+    `).join("");
+  }
+
+  function openLightbox(src) {
+    document.getElementById("lightboxImg").src = src;
+    document.getElementById("lightbox").classList.add("open");
+  }
+
+  selectLang("en", null);
+</script>
+</body>
+</html>
