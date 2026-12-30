@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — WovenHex (Android)</title>
-  <meta name="description" content="Privacy Policy for the WovenHex Android mobile word game (com.wovenhex.game)." />
+  <title>Privacy Policy — WovenHex</title>
+  <meta name="description" content="Privacy Policy for the WovenHex word game for Android and iPhone (com.wovenhex.game)." />
   <link rel="icon" type="image/png" href="assets/app_icon_512x512.png" />
   <style>
     :root {
@@ -148,17 +148,19 @@
       <a class="back" href="index.html">&larr; Back to WovenHex</a>
     </div>
 
-    <h1>Privacy Policy for WovenHex (Android)</h1>
+    <h1>Privacy Policy for WovenHex (Android and iPhone)</h1>
     <div class="meta">
       <strong>Application:</strong> WovenHex (<code>com.wovenhex.game</code>)<br />
       <strong>Developer:</strong> Dragos Cosmineanu<br />
+      <strong>Seller on the App Store:</strong> TEDRA SOFT SRL<br />
       <strong>Contact Email:</strong> <a href="mailto:tedrasoft@gmail.com">tedrasoft@gmail.com</a><br />
-      <strong>Effective Date:</strong> December 29, 2026
+      <strong>Effective Date:</strong> December 30, 2026
     </div>
 
     <p>
-      This Privacy Policy explains how <strong>WovenHex</strong> (package name <code>com.wovenhex.game</code>,
-      referred to as &ldquo;the App&rdquo;) handles information when you install and play the game on Android.
+      This Privacy Policy explains how <strong>WovenHex</strong> (<code>com.wovenhex.game</code>,
+      referred to as &ldquo;the App&rdquo;) handles information when you install and play the game on Android or iPhone.
+      Where the two versions differ, this policy says so.
       WovenHex does <strong>not</strong> require account registration, does <strong>not</strong> ask for your name
       or email address inside the app, and does <strong>not</strong> operate its own backend servers to collect
       or store personal data.
@@ -166,8 +168,8 @@
 
     <h2>1. Local Game Data &amp; Storage</h2>
     <p>
-      All gameplay state and preferences are stored locally on your device using Android
-      <code>SharedPreferences</code> (file: <code>hexabloom_prefs</code>):
+      All gameplay state and preferences are stored locally on your device, in the App&rsquo;s own
+      settings storage (<code>SharedPreferences</code> on Android, <code>UserDefaults</code> on iPhone):
     </p>
     <ul>
       <li>Selected language (<code>EN</code>, <code>DE</code>, <code>ES</code>, <code>FR</code>, <code>IT</code>, <code>PT</code>, or <code>RO</code>)</li>
@@ -176,12 +178,14 @@
       <li>Sound and haptic feedback toggles, and your local <code>remove_ads</code> entitlement state</li>
     </ul>
     <p>
-      We do not transmit this gameplay data to any developer server. Because Android Auto Backup
-      (<code>android:allowBackup="true"</code>) is enabled in the app manifest, Android may automatically back up
-      this local app data to your personal Google account according to your device backup settings.
+      We do not transmit this gameplay data to any developer server. Your device may include it in your own backups:
     </p>
+    <ul>
+      <li><strong>Android:</strong> Android Auto Backup may save it to your personal Google account, according to your device backup settings.</li>
+      <li><strong>iPhone:</strong> iCloud Backup, or a backup you make to a computer, may include it, according to your device backup settings.</li>
+    </ul>
 
-    <h2>2. Third-Party Advertising (Google AdMob) &amp; Advertising ID</h2>
+    <h2>2. Third-Party Advertising (Google AdMob) &amp; Advertising Identifiers</h2>
     <p>
       To support free play, WovenHex integrates the <strong>Google Mobile Ads SDK (AdMob)</strong> to display:
     </p>
@@ -195,7 +199,7 @@
       personalization (if consented), frequency capping, analytics, and fraud prevention:
     </p>
     <ul>
-      <li>Android Advertising ID (<code>com.google.android.gms.permission.AD_ID</code>) and other device identifiers</li>
+      <li>Device identifiers: on Android, the Advertising ID; on iPhone, identifiers limited to the App or developer, and Apple&rsquo;s advertising identifier (IDFA) only if you allow tracking</li>
       <li>Approximate location inferred from your IP address</li>
       <li>App interaction events (such as ad impressions, taps, and rewarded-video completions)</li>
       <li>Device diagnostics, crash logs, and performance information</li>
@@ -207,6 +211,14 @@
       <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.
     </p>
 
+    <h3>Tracking permission on iPhone</h3>
+    <p>
+      The iPhone version asks for your permission, through Apple&rsquo;s own message, before your activity may be tracked
+      across other companies&rsquo; apps and websites for advertising. If you decline, Apple does not give the App, or the
+      Google SDKs in it, your advertising identifier (IDFA), and the game works the same. You can change your choice in
+      <em>Settings &gt; Privacy &amp; Security &gt; Tracking</em>.
+    </p>
+
     <h2>3. Consent Management (EEA, UK &amp; Regional Privacy Rights)</h2>
     <p>
       WovenHex uses Google&rsquo;s <strong>User Messaging Platform (UMP) SDK</strong> to request and respect
@@ -215,31 +227,35 @@
     </p>
     <ul>
       <li>If you are in a region where consent options are required, you may review, update, or withdraw your advertising consent at any time using the <strong>Privacy Settings</strong> button inside the App&rsquo;s <strong>Settings</strong> dialog.</li>
-      <li>You may also reset or delete your Android Advertising ID at any time via your device settings: <em>Settings &gt; Google &gt; Ads</em> (or <em>Settings &gt; Privacy &gt; Ads</em> on some Android versions).</li>
+      <li><strong>Android:</strong> you may also reset or delete your Android Advertising ID at any time via your device settings: <em>Settings &gt; Google &gt; Ads</em> (or <em>Settings &gt; Privacy &gt; Ads</em> on some Android versions).</li>
     </ul>
 
-    <h2>4. In-App Purchases (Google Play Billing)</h2>
+    <h2>4. In-App Purchases (Google Play and the App Store)</h2>
     <p>
-      WovenHex offers optional one-time in-app purchases processed exclusively by
-      <strong>Google Play Billing</strong>:
+      WovenHex offers optional one-time in-app purchases. They are processed only by the store you installed the
+      App from: <strong>Google Play Billing</strong> on Android, and <strong>Apple In-App Purchase</strong> on iPhone.
     </p>
     <ul>
       <li><code>remove_ads</code> &mdash; permanently removes forced interstitial ads between levels (optional rewarded videos remain available)</li>
       <li><code>coins_250</code>, <code>coins_800</code>, <code>coins_2000</code> &mdash; consumable in-game coin packs for hints</li>
     </ul>
     <p>
-      All payments, receipts, tax calculations, and refunds are handled directly by Google Play. WovenHex
-      never sees, accesses, or stores your credit card number, bank account, or billing address. The App receives
-      only purchase confirmation tokens needed to grant your items and restore non-consumable entitlements.
+      Google Play or Apple handles all payments, receipts, taxes and refunds. WovenHex never sees, accesses, or
+      stores your credit card number, bank account, or billing address. The App receives only the purchase
+      confirmation needed to grant your items and restore <code>remove_ads</code>, and keeps a record of it on your device.
     </p>
 
     <h2>5. In-App Review &amp; Sharing</h2>
     <ul>
-      <li><strong>Google Play In-App Review:</strong> The App may occasionally invoke Google Play&rsquo;s native in-app review prompt. Review submissions are processed by Google Play under Google&rsquo;s policies.</li>
-      <li><strong>Native Share Sheet:</strong> When you tap <em>Share</em> after completing a puzzle, WovenHex opens Android&rsquo;s standard share sheet with plain text summarizing your puzzle result. We do not receive any copy of what you share or with whom.</li>
+      <li><strong>Rating request:</strong> The App may occasionally show the store&rsquo;s own rating request (Google Play In-App Review on Android, Apple&rsquo;s rating request on iPhone). Google or Apple processes your rating under its own policies.</li>
+      <li><strong>Sharing:</strong> When you tap <em>Share</em> after completing a puzzle, WovenHex opens your device&rsquo;s standard share sheet with plain text summarizing your puzzle result. We do not receive any copy of what you share or with whom.</li>
     </ul>
 
     <h2>6. Permissions Used</h2>
+    <p>
+      The iPhone version does not ask for access to your location, contacts, photos, camera, or microphone.
+      The Android version uses these permissions:
+    </p>
     <table>
       <thead>
         <tr>
@@ -267,44 +283,23 @@
       </tbody>
     </table>
 
-    <h2>7. Third-Party SDKs Included in the Android App</h2>
+    <h2>7. Third-Party SDKs Included in the App</h2>
     <table>
-      <thead>
-        <tr>
-          <th>Library / SDK</th>
-          <th>Provider</th>
-          <th>Purpose</th>
-        </tr>
-      </thead>
+      <thead><tr><th>Library / SDK</th><th>Provider</th><th>Version of the App</th><th>Purpose</th></tr></thead>
       <tbody>
-        <tr>
-          <td>Google Mobile Ads SDK (<code>play-services-ads</code>)</td>
-          <td>Google LLC</td>
-          <td>Interstitial &amp; optional rewarded video ads</td>
-        </tr>
-        <tr>
-          <td>User Messaging Platform (<code>user-messaging-platform</code>)</td>
-          <td>Google LLC</td>
-          <td>GDPR / EEA &amp; regional consent dialogs</td>
-        </tr>
-        <tr>
-          <td>Google Play Billing Library (<code>billing-ktx</code>)</td>
-          <td>Google LLC</td>
-          <td>Optional in-app purchases &amp; restore</td>
-        </tr>
-        <tr>
-          <td>Google Play In-App Review (<code>review-ktx</code>)</td>
-          <td>Google LLC</td>
-          <td>Optional native Play Store rating dialog</td>
-        </tr>
+        <tr><td>Google Mobile Ads SDK</td><td>Google LLC</td><td>Android and iPhone</td><td>Interstitial &amp; optional rewarded video ads</td></tr>
+        <tr><td>User Messaging Platform</td><td>Google LLC</td><td>Android and iPhone</td><td>GDPR / EEA &amp; regional consent dialogs</td></tr>
+        <tr><td>Google Play Billing Library</td><td>Google LLC</td><td>Android</td><td>Optional in-app purchases &amp; restore</td></tr>
+        <tr><td>Google Play In-App Review</td><td>Google LLC</td><td>Android</td><td>Optional rating dialog</td></tr>
       </tbody>
     </table>
+    <p>On iPhone, purchases and the rating request use Apple&rsquo;s own StoreKit, which is part of iOS.</p>
     <p>WovenHex does <strong>not</strong> include Firebase Analytics, Crashlytics, social login SDKs, or custom tracking SDKs.</p>
 
     <h2>8. Data Security &amp; Encryption</h2>
     <p>
-      All network communication performed by the integrated Google SDKs (AdMob, UMP, and Google Play Billing)
-      is encrypted in transit using industry-standard HTTPS/TLS.
+      Network communication by the Google SDKs and by Google Play or the App Store is encrypted in transit
+      using industry-standard HTTPS/TLS.
     </p>
 
     <h2>9. Data Retention &amp; Deletion</h2>
@@ -312,9 +307,10 @@
       Because WovenHex has no user accounts or developer-side servers, there is no remote profile to delete:
     </p>
     <ul>
-      <li><strong>Local gameplay data:</strong> Clear app storage in Android settings or uninstall WovenHex to remove all local progress, coins, and preferences. (You may also disable Google Drive Auto Backup in your Android settings.)</li>
-      <li><strong>Advertising data:</strong> Reset or delete your Android Advertising ID in Android system settings, and adjust consent choices inside the App&rsquo;s <em>Privacy Settings</em> where available.</li>
-      <li><strong>Purchase history:</strong> Managed by your Google Play account under Google&rsquo;s retention policies.</li>
+      <li><strong>Local gameplay data on Android:</strong> Clear app storage in Android settings or uninstall WovenHex to remove all local progress, coins, and preferences. You may also turn off Auto Backup in your Android settings.</li>
+      <li><strong>Local gameplay data on iPhone:</strong> Delete the App to remove all local progress, coins, and preferences. Copies in your backups are managed in your iCloud or computer backup settings.</li>
+      <li><strong>Advertising data:</strong> On Android, reset or delete your Advertising ID in system settings. On both, adjust consent choices inside the App&rsquo;s <em>Privacy Settings</em> where available.</li>
+      <li><strong>Purchase history:</strong> Managed by your Google Play or Apple account under that company&rsquo;s retention policies.</li>
     </ul>
 
     <h2>10. Children&rsquo;s Privacy</h2>
@@ -336,11 +332,11 @@
       If you have questions about this Privacy Policy or your privacy choices, please contact:<br />
       <strong>Developer:</strong> Dragos Cosmineanu<br />
       <strong>Email:</strong> <a href="mailto:tedrasoft@gmail.com">tedrasoft@gmail.com</a><br />
-      <strong>App Package:</strong> <code>com.wovenhex.game</code>
+      <strong>App ID:</strong> <code>com.wovenhex.game</code>
     </p>
 
     <footer>
-      &copy; 2026 Dragos Cosmineanu &bull; WovenHex Android Privacy Policy &bull; Effective December 29, 2026
+      &copy; 2026 Dragos Cosmineanu &bull; WovenHex Privacy Policy &bull; Effective December 30, 2026
     </footer>
   </main>
 </body>
