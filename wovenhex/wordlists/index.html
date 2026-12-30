@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Word lists and licences — WovenHex</title>
+  <meta name="description" content="The word lists used in WovenHex, free to download, with their sources and licences." />
+  <link rel="icon" type="image/png" href="../assets/app_icon_512x512.png" />
+  <style>
+    :root { --bg:#07131e; --card:#0e2130; --border:rgba(255,255,255,.12); --text:#eef6f8; --muted:#aec3cc; --gold:#ffd166; --link:#6ce8c4; --btn:#4ce0b3; --btn-text:#07131e; }
+    @media (prefers-color-scheme: light) { :root { --bg:#f4f7f8; --card:#fff; --border:rgba(15,42,54,.12); --text:#122833; --muted:#46606b; --gold:#9a6700; --link:#0e6f63; --btn:#137d6b; --btn-text:#fff; } }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:32px 18px 64px; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    main { max-width:820px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:22px; padding:36px 34px; }
+    h1 { margin:8px 0 12px; font-size:1.9rem; line-height:1.2; } h2 { margin:0; font-size:1.2rem; color:var(--gold); }
+    a { color:var(--link); } p { margin:8px 0; } .muted { color:var(--muted); }
+    section { border-top:1px solid var(--border); padding:18px 0; }
+    .head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .get { background:var(--btn); color:var(--btn-text); text-decoration:none; font-weight:700; padding:8px 14px; border-radius:12px; font-size:.92rem; }
+    @media (max-width:520px) { main { padding:26px 20px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="../">← WovenHex</a>
+    <h1>Word lists and licences</h1>
+    <p>These are the lists WovenHex uses to recognise bonus words. You may download, use and share each list under the licence shown next to it.</p>
+    <p><strong>What we changed:</strong> we put words in capitals, kept only words of 3 to 8 letters that can be traced on our puzzle boards, removed offensive words and many names, and added the words of our own puzzles. In French, Italian and Portuguese we also removed accents. Last changed on 30 December 2026.</p>
+    <section>
+      <div class="head"><h2>English</h2><a class="get" href="bonus_words.txt" download>Download 21,223 words</a></div>
+      <p><strong>Based on:</strong> <a href="http://wordlist.aspell.net/">SCOWL</a> and its Hunspell en-US and en-GB dictionaries, © 2000–2018 Kevin Atkinson and others; <a href="https://github.com/sindresorhus/word-list">word-list</a>, © Sindre Sorhus.</p>
+      <p><strong>Licence of this list:</strong> <a href="notices/english.txt">SCOWL notices and MIT</a>.</p>
+    </section>
+    <section>
+      <div class="head"><h2>German</h2><a class="get" href="bonus_words_de.txt" download>Download 17,657 words</a></div>
+      <p><strong>Based on:</strong> <a href="https://github.com/enz/german-wordlist">german-wordlist</a> by enz.</p>
+      <p><strong>Licence of this list:</strong> <a href="licences/CC0-1.0.txt">CC0 1.0</a> (public domain).</p>
+    </section>
+    <section>
+      <div class="head"><h2>Spanish</h2><a class="get" href="bonus_words_es.txt" download>Download 22,393 words</a></div>
+      <p><strong>Based on:</strong> <a href="https://github.com/sbosio/rla-es">Spanish Hunspell dictionary</a>, © Santiago Bosio and others; <a href="https://github.com/words/an-array-of-spanish-words">an-array-of-spanish-words</a>, © Zeke Sikelianos.</p>
+      <p><strong>Licence of this list:</strong> <a href="licences/MPL-1.1.txt">MPL 1.1</a> (<a href="notices/hunspell-es.txt">original notice</a>); <a href="notices/an-array-of-french-and-spanish-words.txt">MIT</a>.</p>
+    </section>
+    <section>
+      <div class="head"><h2>French</h2><a class="get" href="bonus_words_fr.txt" download>Download 18,567 words</a></div>
+      <p><strong>Based on:</strong> <a href="https://grammalecte.net/">Dictionnaires orthographiques français</a>, © Olivier R. and others; <a href="https://github.com/words/an-array-of-french-words">an-array-of-french-words</a>, © Zeke Sikelianos.</p>
+      <p><strong>Licence of this list:</strong> <a href="licences/MPL-2.0.txt">MPL 2.0</a> (<a href="notices/hunspell-fr.txt">original notice</a>); <a href="notices/an-array-of-french-and-spanish-words.txt">MIT</a>.</p>
+    </section>
+    <section>
+      <div class="head"><h2>Italian</h2><a class="get" href="bonus_words_it.txt" download>Download 20,116 words</a></div>
+      <p><strong>Based on:</strong> <a href="https://en.wiktionary.org/">English Wiktionary</a> contributors, data extracted by <a href="https://kaikki.org/">Kaikki.org</a>.</p>
+      <p><strong>Licence of this list:</strong> <a href="licences/CC-BY-SA-4.0.txt">CC BY-SA 4.0</a>.</p>
+    </section>
+    <section>
+      <div class="head"><h2>Portuguese</h2><a class="get" href="bonus_words_pt.txt" download>Download 22,792 words</a></div>
+      <p><strong>Based on:</strong> VERO, Brazilian Portuguese, © 2006–2013 Raimundo Santos Moura and others; <a href="https://natura.di.uminho.pt/">Portuguese (Portugal) dictionary</a>, © 2006–2009 José João de Almeida, Rui Vilela, Alberto Simões.</p>
+      <p><strong>Licence of this list:</strong> <a href="licences/MPL-2.0.txt">MPL 2.0</a> (<a href="notices/hunspell-pt.txt">original notice</a>); <a href="licences/MPL-1.1.txt">MPL 1.1</a> (<a href="notices/hunspell-pt-pt.txt">original notice</a>).</p>
+    </section>
+    <section>
+      <div class="head"><h2>Romanian</h2><a class="get" href="bonus_words_ro.txt" download>Download 23,006 words</a></div>
+      <p><strong>Based on:</strong> <a href="http://rospell.sourceforge.net/">Rospell</a>, © 2005–2013 Rospell Team. Curated for WovenHex by Dragos, a native speaker.</p>
+      <p><strong>Licence of this list:</strong> <a href="licences/MPL-1.1.txt">MPL 1.1</a> (<a href="notices/hunspell-ro.txt">original notice</a>).</p>
+    </section>
+    <section>
+      <h2>Also used</h2>
+      <p>We used <a href="https://github.com/rspeer/wordfreq">wordfreq</a> by Robyn Speer (data under CC BY-SA 4.0) to help choose words in Spanish, French, Portuguese and Italian.</p>
+      <p class="muted">The authors of these sources do not endorse WovenHex. The licences here cover only the word lists, not the game, its puzzles, artwork or name. The lists come without any warranty.</p>
+    </section>
+  </main>
+</body>
+</html>
